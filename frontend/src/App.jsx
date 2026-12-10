@@ -9,12 +9,15 @@ import FeaturedProperties from "./components/PropertyCard.jsx";
 import Testimonials from "./components/Testimonials.jsx";
 import Home_Footer from "./components/footer.jsx";
 import AboutPage from "./components/about.jsx";
+import HomeCallToAction from "./components/HomeCallToAction.jsx";
+import ScrollToTop from "./components/ScrollToTop.jsx";
 
 function App() {
   return (
     <>
       <nav>
         <Navbar />
+        <ScrollToTop />
       </nav>
 
       <main>
@@ -32,6 +35,7 @@ function App() {
                   <FeaturedProperties />
                   <FeaturesSection />
                   <Testimonials />
+                  <HomeCallToAction />
                 </section>
               </>
             }

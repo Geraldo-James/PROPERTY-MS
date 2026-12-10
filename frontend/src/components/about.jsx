@@ -241,10 +241,10 @@ export default function AboutPage() {
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-[1.35fr_0.65fr] sm:items-stretch">
             <div className="group relative min-h-[240px] overflow-hidden rounded-[28px] border border-blue-100 bg-linear-to-br from-blue-50 via-white to-sky-100 sm:min-h-[320px]">
               <img
-                src="/images/about-property.jpg"
+                src="/images/About_hero_img1.png"
                 alt="Modern property managed through PropertyMS"
                 loading="lazy"
-                className="h-full min-h-[240px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:min-h-[320px]"
+                className="h-full min-h-[240px] rounded-[28px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:min-h-[320px]"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}

@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   Star,
   Quote,
@@ -39,7 +39,6 @@ const testimonials = [
     quote:
       "Having property details, tenant records, and payment information organized in one place makes my daily work easier.",
   },
-
   {
     id: 4,
     name: "Ama Boateng",
@@ -169,7 +168,66 @@ function TestimonialCard({ testimonial }) {
 export default function Testimonials() {
   const viewportRef = useRef(null);
   const cardRefs = useRef([]);
+
   const [active, setActive] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(1);
+
+  // Calculate how many testimonial cards fit on the screen.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+
+    if (!viewport) return;
+
+    const updateVisibleCount = () => {
+      const firstCard = cardRefs.current[0];
+
+      if (!firstCard) return;
+
+      const viewportStyles = window.getComputedStyle(viewport);
+
+      const paddingLeft =
+        parseFloat(viewportStyles.paddingLeft) || 0;
+
+      const paddingRight =
+        parseFloat(viewportStyles.paddingRight) || 0;
+
+      const gap =
+        parseFloat(viewportStyles.columnGap) || 0;
+
+      const availableWidth =
+        viewport.clientWidth - paddingLeft - paddingRight;
+
+      const cardWidth = firstCard.getBoundingClientRect().width;
+
+      if (cardWidth <= 0) return;
+
+      const count = Math.max(
+        1,
+        Math.floor(
+          (availableWidth + gap) / (cardWidth + gap)
+        )
+      );
+
+      setVisibleCount(Math.min(count, testimonials.length));
+    };
+
+    updateVisibleCount();
+
+    const resizeObserver = new ResizeObserver(updateVisibleCount);
+
+    resizeObserver.observe(viewport);
+
+    if (cardRefs.current[0]) {
+      resizeObserver.observe(cardRefs.current[0]);
+    }
+
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  // Calculate the number of pages based on visible cards.
+  const pageCount = Math.ceil(
+    testimonials.length / visibleCount
+  );
 
   const scrollToTestimonial = (index) => {
     const viewport = viewportRef.current;
@@ -182,46 +240,55 @@ export default function Testimonials() {
       behavior: "smooth",
     });
 
-    setActive(index);
+    setActive(Math.floor(index / visibleCount));
   };
 
+  // Move to the previous page.
   const previous = () => {
-    const index =
-      (active - 1 + testimonials.length) % testimonials.length;
+    const previousPage =
+      (active - 1 + pageCount) % pageCount;
+
+    const index = previousPage * visibleCount;
 
     scrollToTestimonial(index);
   };
 
+  // Move to the next page.
   const next = () => {
-    const index = (active + 1) % testimonials.length;
+    const nextPage = (active + 1) % pageCount;
+
+    const index = nextPage * visibleCount;
 
     scrollToTestimonial(index);
   };
 
+  // Track the active page using the actual scroll position.
   const handleScroll = () => {
     const viewport = viewportRef.current;
 
     if (!viewport) return;
 
-    const viewportCenter =
-      viewport.scrollLeft + viewport.clientWidth / 2;
+    const maxScroll =
+      viewport.scrollWidth - viewport.clientWidth;
 
-    let closestIndex = 0;
-    let closestDistance = Infinity;
+    if (maxScroll <= 0 || pageCount <= 1) {
+      setActive(0);
+      return;
+    }
 
-    cardRefs.current.forEach((card, index) => {
-      if (!card) return;
+    const scrollProgress =
+      viewport.scrollLeft / maxScroll;
 
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      const distance = Math.abs(cardCenter - viewportCenter);
+    const currentPage = Math.round(
+      scrollProgress * (pageCount - 1)
+    );
 
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    setActive(closestIndex);
+    setActive(
+      Math.min(
+        Math.max(currentPage, 0),
+        pageCount - 1
+      )
+    );
   };
 
   return (
@@ -296,11 +363,11 @@ export default function Testimonials() {
             ref={viewportRef}
             onScroll={handleScroll}
             className="relative flex snap-x snap-mandatory
-            gap-4 overflow-x-auto overscroll-x-contain
+            gap-2 overflow-x-auto overscroll-x-contain
             scroll-smooth px-1 pb-2 pt-2
             scrollbar-none
             [&::-webkit-scrollbar]:hidden
-            md:gap-5"
+            md:gap-3"
           >
             {testimonials.map((testimonial, index) => (
               <div
@@ -309,7 +376,7 @@ export default function Testimonials() {
                   cardRefs.current[index] = element;
                 }}
                 className="min-w-0 shrink-0 snap-start
-                flex-[0_0_100%] sm:flex-[0_0_calc(50%-8px)] lg:flex-[0_0_calc(33.333%-14px)]"
+                flex-[0_0_100%] sm:flex-[0_0_calc(50%-4px)] lg:flex-[0_0_calc(33.333%-8px)]"
               >
                 <TestimonialCard testimonial={testimonial} />
               </div>
@@ -320,7 +387,7 @@ export default function Testimonials() {
           <button
             type="button"
             onClick={previous}
-            aria-label="Previous testimonial"
+            aria-label="Previous testimonial page"
             className="absolute left-0 top-1/2 z-20
             flex h-10 w-10 -translate-x-1/2
             -translate-y-1/2 items-center justify-center
@@ -340,7 +407,7 @@ export default function Testimonials() {
           <button
             type="button"
             onClick={next}
-            aria-label="Next testimonial"
+            aria-label="Next testimonial page"
             className="absolute right-0 top-1/2 z-20
             flex h-10 w-10 translate-x-1/2
             -translate-y-1/2 items-center justify-center
@@ -359,13 +426,15 @@ export default function Testimonials() {
 
         {/* Pagination dots */}
         <div className="mt-5 flex items-center justify-center gap-2.5">
-          {testimonials.map((testimonial, index) => (
+          {Array.from({ length: pageCount }, (_, index) => (
             <button
-              key={testimonial.id}
+              key={index}
               type="button"
-              aria-label={`Go to testimonial ${index + 1}`}
+              aria-label={`Go to testimonial page ${index + 1}`}
               aria-current={active === index ? "true" : undefined}
-              onClick={() => scrollToTestimonial(index)}
+              onClick={() =>
+                scrollToTestimonial(index * visibleCount)
+              }
               className={`rounded-full transition-all duration-300
               focus-visible:outline-none focus-visible:ring-2
               focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${

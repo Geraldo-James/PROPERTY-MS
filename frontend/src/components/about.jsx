@@ -155,8 +155,8 @@ export default function AboutPage() {
       {/* ABOUT PAGE INTRODUCTION */}
       <section className="relative isolate overflow-hidden border-b border-[#D8C5A4]/20 bg-linear-to-br from-[#031735] via-[#08294F] to-[#0B477D]">
         {/* Background lighting */}
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#D8C5A4]/15 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-48 -left-32 h-[520px] w-[520px] rounded-full bg-blue-500/25 blur-[120px]" />
+        <div className="pointer-events-none absolute -right-40 -top-40 h-130 w-130 rounded-full bg-[#D8C5A4]/15 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-48 -left-32 h-130 w-130 rounded-full bg-blue-500/25 blur-[120px]" />
         <div className="pointer-events-none absolute right-[25%] top-[20%] h-72 w-72 rounded-full bg-cyan-400/10 blur-[100px]" />
 
         {/* Subtle decorative pattern */}
@@ -178,12 +178,12 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] overflow-hidden lg:block"
         >
           {/* Soft glow behind the icon composition */}
-          <div className="absolute right-[12%] top-[18%] h-[390px] w-[390px] rounded-full bg-cyan-300/[0.07] blur-[70px]" />
+          <div className="absolute right-[12%] top-[18%] h-97.5 w-97.5 rounded-full bg-cyan-300/[0.07] blur-[70px]" />
 
           {/* Large circular outlines */}
-          <div className="absolute right-[8%] top-[12%] h-[440px] w-[440px] rounded-full border border-white/[0.08]" />
-          <div className="absolute right-[13%] top-[17%] h-[340px] w-[340px] rounded-full border border-[#D8C5A4]/[0.12]" />
-          <div className="absolute right-[18%] top-[22%] h-[240px] w-[240px] rounded-full border border-white/[0.08]" />
+          <div className="absolute right-[8%] top-[12%] h-110 w-110 rounded-full border border-white/8" />
+          <div className="absolute right-[13%] top-[17%] h-85 w-85 rounded-full border border-[#D8C5A4]/12" />
+          <div className="absolute right-[18%] top-[22%] h-60 w-60 rounded-full border border-white/8" />
 
           {/* Main property icon */}
           <div className="absolute right-[23%] top-[27%] flex h-48 w-48 items-center justify-center rounded-[42px] border border-white/15 bg-white/[0.07] text-[#D8C5A4] shadow-[0_20px_70px_rgba(0,0,0,0.15)] backdrop-blur-md">
@@ -191,22 +191,22 @@ export default function AboutPage() {
           </div>
 
           {/* Tenant icon card */}
-          <div className="absolute right-[8%] top-[17%] flex h-[76px] w-[76px] items-center justify-center rounded-2xl border border-white/15 bg-white/[0.09] text-cyan-200 shadow-lg backdrop-blur-md">
+          <div className="absolute right-[8%] top-[17%] flex h-19 w-19 items-center justify-center rounded-2xl border border-white/15 bg-white/9 text-cyan-200 shadow-lg backdrop-blur-md">
             <Users size={34} strokeWidth={1.4} />
           </div>
 
           {/* Payment icon card */}
-          <div className="absolute bottom-[25%] right-[9%] flex h-[76px] w-[76px] items-center justify-center rounded-2xl border border-[#D8C5A4]/20 bg-[#D8C5A4]/[0.10] text-[#E6D3AF] shadow-lg backdrop-blur-md">
+          <div className="absolute bottom-[25%] right-[9%] flex h-19 w-19 items-center justify-center rounded-2xl border border-[#D8C5A4]/20 bg-[#D8C5A4]/10 text-[#E6D3AF] shadow-lg backdrop-blur-md">
             <CreditCard size={34} strokeWidth={1.4} />
           </div>
 
           {/* Analytics icon card */}
-          <div className="absolute bottom-[18%] right-[40%] flex h-[76px] w-[76px] items-center justify-center rounded-2xl border border-cyan-200/15 bg-cyan-300/[0.08] text-cyan-200 shadow-lg backdrop-blur-md">
+          <div className="absolute bottom-[18%] right-[40%] flex h-19 w-19 items-center justify-center rounded-2xl border border-cyan-200/15 bg-cyan-300/8 text-cyan-200 shadow-lg backdrop-blur-md">
             <BarChart3 size={34} strokeWidth={1.4} />
           </div>
 
           {/* House icon card */}
-          <div className="absolute right-[42%] top-[12%] flex h-[62px] w-[62px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-white/60 backdrop-blur-md">
+          <div className="absolute right-[42%] top-[12%] flex h-15.5 w-15.5 items-center justify-center rounded-xl border border-white/10 bg-white/6 text-white/60 backdrop-blur-md">
             <House size={29} strokeWidth={1.3} />
           </div>
 
@@ -222,7 +222,7 @@ export default function AboutPage() {
               About PropertyMS
             </SectionBadge>
 
-            <h1 className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tighter text-white sm:text-5xl lg:text-6xl">
               Making property management
               <span className="block bg-linear-to-r from-[#D8C5A4] via-sky-300 to-cyan-300 bg-clip-text text-transparent">
                 clearer and more connected.
@@ -239,19 +239,19 @@ export default function AboutPage() {
 
           {/* Editorial image area */}
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-[1.35fr_0.65fr] sm:items-stretch">
-            <div className="group relative min-h-[240px] overflow-hidden rounded-[28px] border border-blue-100 bg-linear-to-br from-blue-50 via-white to-sky-100 sm:min-h-[320px]">
+            <div className="group relative min-h-60 overflow-hidden rounded-[28px] border border-blue-100 bg-linear-to-br from-blue-50 via-white to-sky-100 sm:min-h-80">
               <img
                 src="/images/About_hero_img1.png"
                 alt="Modern property managed through PropertyMS"
                 loading="lazy"
-                className="h-full min-h-[240px] rounded-[28px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:min-h-[320px]"
+                className="h-full min-h-60 rounded-[28px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:min-h-80"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
               />
             </div>
 
-            <div className="flex min-h-[220px] flex-col justify-between rounded-[28px] bg-[#071D40] p-7 text-white sm:min-h-[320px] sm:p-8">
+            <div className="flex min-h-55 flex-col justify-between rounded-[28px] bg-[#071D40] p-7 text-white sm:min-h-80 sm:p-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-cyan-300">
                 <HeartHandshake size={26} />
               </div>

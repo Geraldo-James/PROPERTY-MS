@@ -38,7 +38,7 @@ export default function ScrollToTop() {
       aria-label="Back to top"
       title="Back to top"
       tabIndex={isVisible ? 0 : -1}
-      className={`group fixed bottom-7 right-6 z-[900] flex h-[58px] w-[58px] items-center justify-center rounded-full border border-white/20 bg-[#031A3D]/95 shadow-[0_8px_30px_rgba(3,26,61,0.25)] backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:bg-[#06366D] hover:shadow-[0_8px_22px_rgba(3,26,61,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0875E8] sm:bottom-9 sm:right-9 ${
+      className={`group fixed bottom-7 right-6 z-900 flex h-14.5 w-14.5 items-center justify-center rounded-full border border-white/20 bg-[#031A3D]/95 shadow-[0_8px_30px_rgba(3,26,61,0.25)] backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-1.5 hover:bg-[#06366D] hover:shadow-[0_8px_22px_rgba(3,26,61,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0875E8] sm:bottom-9 sm:right-9 ${
         isVisible
           ? "translate-y-0 scale-100 opacity-100"
           : "pointer-events-none translate-y-8 scale-90 opacity-0"

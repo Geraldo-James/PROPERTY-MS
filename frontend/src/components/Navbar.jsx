@@ -56,7 +56,7 @@ export function Navbar() {
   return (
     <>
       {/* Fixed Navbar */}
-      <div className="fixed inset-x-0 top-0 z-[1000] w-full">
+      <div className="fixed inset-x-0 top-0 z-1000 w-full">
         <nav
           className={`relative flex w-full items-center justify-between border-b border-slate-100 bg-white/95 px-4 backdrop-blur-md transition-all duration-300 ease-in-out sm:px-6 lg:px-8 xl:px-12 ${
             isScrolled

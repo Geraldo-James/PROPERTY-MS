@@ -1,4 +1,3 @@
-
 import {
   ArrowRight,
   ArrowUpRight,
@@ -217,7 +216,7 @@ export default function AboutPage() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl animate-[heroFloatUp_1s_ease-out_both]">
             <SectionBadge Icon={House}>
               About PropertyMS
             </SectionBadge>
@@ -238,7 +237,7 @@ export default function AboutPage() {
           </div>
 
           {/* Editorial image area */}
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-[1.35fr_0.65fr] sm:items-stretch">
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-[1.35fr_0.65fr] sm:items-stretch animate-[heroFloatUp_1s_ease-out_both]">
             <div className="group relative min-h-60 overflow-hidden rounded-[28px] border border-blue-100 bg-linear-to-br from-blue-50 via-white to-sky-100 sm:min-h-80">
               <img
                 src="/images/About_hero_img1.png"

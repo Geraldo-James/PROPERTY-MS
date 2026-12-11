@@ -147,18 +147,14 @@ function SectionHeading({ badge, title, description, Icon = Sparkles }) {
 export default function AboutPage() {
   return (
     <main className="relative isolate overflow-hidden bg-[#F8FBFF] text-[#0B1B3A]">
-      {/* Background atmosphere */}
       <div className="pointer-events-none absolute -left-48 top-40 -z-10 h-125 w-125 rounded-full bg-blue-200/25 blur-[120px]" />
       <div className="pointer-events-none absolute -right-48 top-[35%] -z-10 h-125 w-125 rounded-full bg-cyan-200/20 blur-[120px]" />
 
-      {/* ABOUT PAGE INTRODUCTION */}
       <section className="relative isolate overflow-hidden border-b border-[#D8C5A4]/20 bg-linear-to-br from-[#031735] via-[#08294F] to-[#0B477D]">
-        {/* Background lighting */}
         <div className="pointer-events-none absolute -right-40 -top-40 h-130 w-130 rounded-full bg-[#D8C5A4]/15 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-48 -left-32 h-130 w-130 rounded-full bg-blue-500/25 blur-[120px]" />
         <div className="pointer-events-none absolute right-[25%] top-[20%] h-72 w-72 rounded-full bg-cyan-400/10 blur-[100px]" />
 
-        {/* Subtle decorative pattern */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -171,57 +167,44 @@ export default function AboutPage() {
           }}
         />
 
-        {/* Right-side decorative Lucide icon composition */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] overflow-hidden lg:block"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] -translate-y-12 overflow-hidden lg:block"
         >
-          {/* Soft glow behind the icon composition */}
           <div className="absolute right-[12%] top-[18%] h-97.5 w-97.5 rounded-full bg-cyan-300/[0.07] blur-[70px]" />
 
-          {/* Large circular outlines */}
           <div className="absolute right-[8%] top-[12%] h-110 w-110 rounded-full border border-white/8" />
           <div className="absolute right-[13%] top-[17%] h-85 w-85 rounded-full border border-[#D8C5A4]/12" />
           <div className="absolute right-[18%] top-[22%] h-60 w-60 rounded-full border border-white/8" />
 
-          {/* Main property icon */}
           <div className="absolute right-[23%] top-[27%] flex h-48 w-48 items-center justify-center rounded-[42px] border border-white/15 bg-white/[0.07] text-[#D8C5A4] shadow-[0_20px_70px_rgba(0,0,0,0.15)] backdrop-blur-md">
             <Building2 size={112} strokeWidth={1.1} />
           </div>
 
-          {/* Tenant icon card */}
           <div className="absolute right-[8%] top-[17%] flex h-19 w-19 items-center justify-center rounded-2xl border border-white/15 bg-white/9 text-cyan-200 shadow-lg backdrop-blur-md">
             <Users size={34} strokeWidth={1.4} />
           </div>
 
-          {/* Payment icon card */}
           <div className="absolute bottom-[25%] right-[9%] flex h-19 w-19 items-center justify-center rounded-2xl border border-[#D8C5A4]/20 bg-[#D8C5A4]/10 text-[#E6D3AF] shadow-lg backdrop-blur-md">
             <CreditCard size={34} strokeWidth={1.4} />
           </div>
 
-          {/* Analytics icon card */}
           <div className="absolute bottom-[18%] right-[40%] flex h-19 w-19 items-center justify-center rounded-2xl border border-cyan-200/15 bg-cyan-300/8 text-cyan-200 shadow-lg backdrop-blur-md">
             <BarChart3 size={34} strokeWidth={1.4} />
           </div>
 
-          {/* House icon card */}
           <div className="absolute right-[42%] top-[12%] flex h-15.5 w-15.5 items-center justify-center rounded-xl border border-white/10 bg-white/6 text-white/60 backdrop-blur-md">
             <House size={29} strokeWidth={1.3} />
           </div>
 
-          {/* Small decorative details */}
           <div className="absolute right-[28%] top-[19%] h-2 w-2 rounded-full bg-cyan-200/60" />
           <div className="absolute bottom-[34%] right-[29%] h-3 w-3 rounded-full bg-[#D8C5A4]/60" />
           <div className="absolute right-[17%] top-[48%] h-2 w-2 rounded-full bg-white/50" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div className="relative mx-auto max-w-7xl px-5 pt-8 pb-4 sm:px-8 sm:pt-10 sm:pb-6 lg:px-12 lg:pt-12 lg:pb-8">
           <div className="max-w-3xl animate-[heroFloatUp_1s_ease-out_both]">
-            <SectionBadge Icon={House}>
-              About PropertyMS
-            </SectionBadge>
-
-            <h1 className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tighter text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-0 text-4xl font-extrabold leading-[1.12] tracking-tighter text-white sm:text-5xl lg:text-6xl">
               Making property management
               <span className="block bg-linear-to-r from-[#D8C5A4] via-sky-300 to-cyan-300 bg-clip-text text-transparent">
                 clearer and more connected.
@@ -236,7 +219,6 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* Editorial image area */}
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-[1.35fr_0.65fr] sm:items-stretch animate-[heroFloatUp_1s_ease-out_both]">
             <div className="group relative min-h-60 overflow-hidden rounded-[28px] border border-blue-100 bg-linear-to-br from-blue-50 via-white to-sky-100 sm:min-h-80">
               <img
@@ -274,7 +256,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* USER PROBLEM / BENEFITS */}
       <section className="border-y border-blue-100/80 bg-white/75 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
@@ -344,7 +325,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* OUR STORY */}
       <section
         id="our-story"
         className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-24"
@@ -420,7 +400,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* MISSION AND VISION */}
       <section
         id="our-mission"
         className="bg-linear-to-br from-[#071D40] via-[#092D5B] to-[#0754A3] py-16 text-white sm:py-20"
@@ -475,7 +454,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* OUR VALUES */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
         <SectionHeading
           badge="What we believe in"
@@ -512,7 +490,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* PLATFORM FEATURES */}
       <section className="relative overflow-hidden border-y border-blue-100/70 bg-white py-20 sm:py-24">
         <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-sky-100/70 blur-[100px]" />
 
@@ -562,15 +539,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* FINAL CALL TO ACTION */}
       <section className="px-5 pb-12 pt-12 sm:px-8 sm:pb-16 lg:px-10">
         <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 overflow-hidden rounded-[25px] bg-linear-to-r from-[#031A3D] via-[#06366D] to-[#0875E8] px-6 py-9 text-white shadow-[0_18px_45px_rgba(3,26,61,0.16)] sm:rounded-[30px] sm:px-9 sm:py-11 lg:flex-row lg:items-center lg:px-8 lg:py-10">
-          {/* Decorative background */}
           <div className="pointer-events-none absolute -right-12 -top-28 h-72 w-72 rounded-full border border-blue-300/20" />
           <div className="pointer-events-none absolute -right-5 -top-20 h-64 w-64 rounded-full border border-blue-300/20" />
           <div className="pointer-events-none absolute right-0 top-0 h-full w-1/2 bg-linear-to-l from-blue-500/10 to-transparent" />
 
-          {/* CTA text */}
           <div className="relative z-10 max-w-2xl">
             <h2 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
               Let’s make property management work better
@@ -582,7 +556,6 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* CTA button */}
           <a
             href="/features"
             className="group relative z-10 inline-flex shrink-0 items-center gap-3 rounded-full bg-linear-to-r from-blue-600 to-cyan-400 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-950/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -594,7 +567,6 @@ export default function AboutPage() {
             />
           </a>
 
-          {/* Decorative logo icon */}
           <div className="pointer-events-none absolute -bottom-12 -right-3 hidden h-40 w-40 items-center justify-center rounded-full border border-blue-300/20 text-blue-400/30 lg:flex">
             <Home size={105} strokeWidth={1.2} />
           </div>

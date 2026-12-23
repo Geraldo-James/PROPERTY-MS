@@ -61,7 +61,7 @@ const platformFeatures = [
     title: "Property & Unit Management",
     description:
       "Organize your properties, manage units and keep important details in one place.",
-    image: "/images/card_image_1.png",
+    image: "/images/card_img_1.png",
     Icon: Building2,
     number: "01",
   },
@@ -69,7 +69,7 @@ const platformFeatures = [
     title: "Tenant & Tenancy Management",
     description:
       "Keep tenant information, tenancy records and lease details organized.",
-    image: "/images/platform-tenant.jpg",
+    image: "/images/card_img_2.png",
     Icon: Users,
     number: "02",
   },
@@ -77,7 +77,7 @@ const platformFeatures = [
     title: "Payment Tracking",
     description:
       "Keep track of rent payments, payment records and outstanding balances.",
-    image: "/images/platform-payment.jpg",
+    image: "/images/card_img_3.png",
     Icon: CreditCard,
     number: "03",
   },
@@ -85,7 +85,7 @@ const platformFeatures = [
     title: "Reports & Analytics",
     description:
       "Understand your property operations with useful information and reports.",
-    image: "/images/platform-reports.jpg",
+    image: "/images/card_img_4.png",
     Icon: BarChart3,
     number: "04",
   },
@@ -244,105 +244,193 @@ export default function AboutPage() {
       <div className="pointer-events-none absolute -right-48 top-[35%] -z-10 h-125 w-125 rounded-full bg-cyan-200/20 blur-[120px]" />
 
       {/* Hero Section */}
-      <section className="relative isolate overflow-hidden border-b border-[#D8C5A4]/20 bg-linear-to-br from-[#031735] via-[#08294F] to-[#0B477D]">
-        <div className="pointer-events-none absolute -right-40 -top-40 h-130 w-130 rounded-full bg-[#D8C5A4]/15 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-48 -left-32 h-130 w-130 rounded-full bg-blue-500/25 blur-[120px]" />
-        <div className="pointer-events-none absolute right-[25%] top-[20%] h-72 w-72 rounded-full bg-cyan-400/10 blur-[100px]" />
+      <section className="relative isolate overflow-hidden border-b border-blue-200/15 bg-[#07172E] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-br from-[#061326] via-[#0B1B3A] to-[#102B50]"
+        />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px)",
-            backgroundSize: "55px 55px",
-            maskImage: "linear-gradient(to bottom, black, transparent 85%)",
+              "radial-gradient(ellipse at 78% 38%, rgba(37,99,235,0.22), transparent 38%), radial-gradient(ellipse at 10% 100%, rgba(8,145,178,0.13), transparent 42%), radial-gradient(ellipse at 55% 0%, rgba(59,130,246,0.08), transparent 35%)",
           }}
         />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] -translate-y-12 overflow-hidden lg:block"
+          className="pointer-events-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px)",
+            backgroundSize: "68px 68px",
+            maskImage: "linear-gradient(to bottom, black, transparent 95%)",
+          }}
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 h-px w-full bg-linear-to-r from-transparent via-blue-300/40 to-transparent"
+        />
+
+        {/* Hero architectural illustration */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] overflow-hidden lg:block"
         >
-          <div className="absolute right-[12%] top-[18%] h-97.5 w-97.5 rounded-full bg-cyan-300/[0.07] blur-[70px]" />
+          <div className="absolute right-[12%] top-[12%] h-105 w-105 rounded-full bg-blue-500/[0.09] blur-[90px]" />
 
-          <div className="absolute right-[8%] top-[12%] h-110 w-110 rounded-full border border-white/8" />
-          <div className="absolute right-[13%] top-[17%] h-85 w-85 rounded-full border border-[#D8C5A4]/12" />
-          <div className="absolute right-[18%] top-[22%] h-60 w-60 rounded-full border border-white/8" />
+          <div className="absolute right-[7%] top-[12%] h-[76%] w-[76%] rounded-tl-[150px] border-l border-t border-blue-200/15" />
 
-          <div className="absolute right-[23%] top-[27%] flex h-48 w-48 items-center justify-center rounded-[42px] border border-white/15 bg-white/[0.07] text-[#D8C5A4] shadow-[0_20px_70px_rgba(0,0,0,0.15)] backdrop-blur-md">
-            <Building2 size={112} strokeWidth={1.1} />
+          <div className="absolute right-[12%] top-[17%] h-[66%] w-[66%] rounded-tl-[120px] border-l border-t border-white/[0.06]" />
+
+          {/* Main building icon */}
+          <div className="absolute right-[23%] top-[42%] flex h-52 w-52 -translate-y-1/2 items-center justify-center rounded-[42px] border border-blue-200/20 bg-linear-to-br from-[#173A66]/90 via-[#102B50]/90 to-[#0A203D]/95 text-blue-200 shadow-[0_30px_90px_rgba(0,0,0,0.3)] backdrop-blur-xl">
+            <div className="absolute inset-3 rounded-[32px] border border-white/[0.06]" />
+            <Building2 size={112} strokeWidth={1.05} />
           </div>
 
-          <div className="absolute right-[8%] top-[17%] flex h-19 w-19 items-center justify-center rounded-2xl border border-white/15 bg-white/9 text-cyan-200 shadow-lg backdrop-blur-md">
-            <Users size={34} strokeWidth={1.4} />
+          {/* Upper-left supporting icon */}
+          <div className="absolute left-[35%] top-[27%] flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+            <Layers3 size={29} strokeWidth={1.4} />
           </div>
 
-          <div className="absolute bottom-[25%] right-[9%] flex h-19 w-19 items-center justify-center rounded-2xl border border-[#D8C5A4]/20 bg-[#D8C5A4]/10 text-[#E6D3AF] shadow-lg backdrop-blur-md">
-            <CreditCard size={34} strokeWidth={1.4} />
+          {/* Lower-left supporting icon - moved higher */}
+          <div className="absolute left-[35%] bottom-[48%] flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+            <ShieldCheck size={29} strokeWidth={1.4} />
           </div>
 
-          <div className="absolute bottom-[18%] right-[40%] flex h-19 w-19 items-center justify-center rounded-2xl border border-cyan-200/15 bg-cyan-300/8 text-cyan-200 shadow-lg backdrop-blur-md">
-            <BarChart3 size={34} strokeWidth={1.4} />
+          {/* Supporting property icon */}
+          <div className="absolute right-[13%] top-[22%] flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+            <House size={29} strokeWidth={1.4} />
           </div>
 
-          <div className="absolute right-[42%] top-[12%] flex h-15.5 w-15.5 items-center justify-center rounded-xl border border-white/10 bg-white/6 text-white/60 backdrop-blur-md">
-            <House size={29} strokeWidth={1.3} />
+          {/* Supporting people icon */}
+          <div className="absolute bottom-[22%] right-[13%] flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+            <Users size={29} strokeWidth={1.4} />
           </div>
 
-          <div className="absolute right-[28%] top-[19%] h-2 w-2 rounded-full bg-cyan-200/60" />
-          <div className="absolute bottom-[34%] right-[29%] h-3 w-3 rounded-full bg-[#D8C5A4]/60" />
-          <div className="absolute right-[17%] top-[48%] h-2 w-2 rounded-full bg-white/50" />
+          {/* Analytics icon */}
+          <div className="absolute bottom-[19%] right-[43%] flex h-14 w-14 items-center justify-center rounded-xl border border-blue-200/15 bg-[#102B50]/90 text-blue-200/90 shadow-lg backdrop-blur-xl">
+            <BarChart3 size={25} strokeWidth={1.4} />
+          </div>
+
+          {/* Payment icon */}
+          <div className="absolute right-[5%] top-[43%] flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-lg backdrop-blur-xl">
+            <CreditCard size={25} strokeWidth={1.4} />
+          </div>
+
+          {/* Security icon */}
+          <div className="absolute bottom-[10%] right-[30%] flex h-14 w-14 items-center justify-center rounded-xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-lg backdrop-blur-xl">
+            <ShieldCheck size={25} strokeWidth={1.4} />
+          </div>
+
+          {/* Additional layers icon */}
+          <div className="absolute right-[35%] top-[14%] flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-lg backdrop-blur-xl">
+            <Layers3 size={25} strokeWidth={1.4} />
+          </div>
+
+          <div className="absolute right-[20%] top-[34%] h-px w-16 rotate-45 bg-linear-to-r from-blue-300/40 to-transparent" />
+
+          <div className="absolute bottom-[34%] right-[20%] h-px w-16 -rotate-45 bg-linear-to-r from-cyan-300/35 to-transparent" />
+
+          <div className="absolute right-[35%] top-[19%] h-2 w-2 rounded-full bg-blue-300/70 shadow-[0_0_18px_rgba(96,165,250,0.6)]" />
+
+          <div className="absolute bottom-[18%] right-[30%] h-1.5 w-1.5 rounded-full bg-cyan-300/70 shadow-[0_0_15px_rgba(103,232,249,0.5)]" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-4 pt-8 sm:px-8 sm:pb-6 sm:pt-10 lg:px-12 lg:pb-8 lg:pt-12">
-          <div className="max-w-3xl animate-[heroFloatUp_1s_ease-out_both]">
-            <h1 className="mt-0 text-4xl font-extrabold leading-[1.12] tracking-tighter text-white sm:text-5xl lg:text-6xl">
+        <div className="relative mx-auto max-w-7xl px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:px-12 lg:pb-10 lg:pt-12">
+          <div className="relative z-10 max-w-3xl animate-[heroFloatUp_1s_ease-out_both]">
+            <div className="mb-7 inline-flex items-center gap-3 border-l-2 border-blue-400 pl-4">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-blue-300">
+                PropertyMS
+              </span>
+
+              <span className="h-px w-9 bg-blue-300/50" />
+
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/45">
+                A better way to manage
+              </span>
+            </div>
+
+            <h1 className="mt-0 text-4xl font-semibold leading-[1.12] tracking-[-0.045em] text-white sm:text-5xl lg:text-[3.8rem]">
               Making property management
-              <span className="block bg-linear-to-r from-[#D8C5A4] via-sky-300 to-cyan-300 bg-clip-text text-transparent">
+              <span className="mt-2 block font-light text-blue-300">
                 clearer and more connected.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-blue-50/85 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
               PropertyMS brings the essential parts of property management
               into one organized platform. We are building a simpler way
               for landlords, property managers and tenants to manage
               properties, units, tenancies and payments.
             </p>
+
+            <div className="mt-8 flex items-center gap-4">
+              <span className="h-px w-12 bg-blue-400" />
+              <span className="text-xs font-medium uppercase tracking-[0.2em] text-white/55">
+                Designed around better management
+              </span>
+            </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 animate-[heroFloatUp_1s_ease-out_both] sm:grid-cols-[1.35fr_0.65fr] sm:items-stretch">
-            <div className="group relative min-h-60 overflow-hidden rounded-[28px] border border-blue-100 bg-linear-to-br from-blue-50 via-white to-sky-100 sm:min-h-80">
+          {/* Hero image and approach card */}
+          <div className="relative z-10 mt-12 grid grid-cols-1 gap-5 animate-[heroFloatUp_1s_ease-out_both] sm:grid-cols-[1.35fr_0.65fr] sm:items-stretch lg:mt-14 lg:grid-cols-[1.4fr_0.6fr] lg:gap-6">
+            {/* Main image - image only, without text overlay */}
+            <div className="group relative isolate min-h-60 overflow-hidden rounded-[26px] border border-white/15 bg-[#102B50] shadow-[0_25px_65px_rgba(0,0,0,0.25)] sm:min-h-80">
               <img
                 src="/images/About_hero_img1.png"
                 alt="Modern property managed through PropertyMS"
                 loading="lazy"
-                className="h-full min-h-60 w-full rounded-[28px] object-cover transition-transform duration-700 group-hover:scale-105 sm:min-h-80"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}
               />
+
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#061326]/30 via-transparent to-transparent" />
             </div>
 
-            <div className="flex min-h-55 flex-col justify-between rounded-[28px] bg-[#071D40] p-7 text-white sm:min-h-80 sm:p-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-cyan-300">
-                <HeartHandshake size={26} />
+            {/* Our approach card */}
+            <div className="relative flex min-h-60 flex-col justify-between overflow-hidden rounded-[26px] border border-blue-200/20 bg-linear-to-br from-[#12345D] via-[#0D294C] to-[#091D37] p-6 text-white shadow-[0_25px_65px_rgba(0,0,0,0.2)] sm:min-h-80 sm:p-7 lg:p-8">
+              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-blue-200/10" />
+
+              <div className="pointer-events-none absolute -right-5 -top-5 h-32 w-32 rounded-full border border-cyan-200/10" />
+
+              <div className="pointer-events-none absolute bottom-0 right-0 h-32 w-32 bg-linear-to-tl from-blue-500/10 to-transparent" />
+
+              <div className="relative flex items-center justify-between">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-200/20 bg-blue-400/10 text-blue-200 shadow-inner">
+                  <HeartHandshake size={28} strokeWidth={1.5} />
+                </div>
+
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-200/50">
+                  Our approach
+                </span>
               </div>
 
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-200">
-                  Our approach
+              <div className="relative mt-8">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
+                  People and properties
                 </p>
 
-                <h2 className="mt-3 text-2xl font-bold leading-tight sm:text-3xl">
+                <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-[1.7rem]">
                   Better organization for everyone involved.
                 </h2>
 
-                <p className="mt-3 text-sm leading-7 text-blue-100/80">
+                <p className="mt-4 text-sm leading-7 text-blue-100/75">
                   Bringing property information and everyday management
                   activities together in one connected place.
                 </p>
+
+                <div className="mt-6 flex items-center gap-2">
+                  <span className="h-1 w-8 rounded-full bg-blue-400" />
+                  <span className="h-1 w-3 rounded-full bg-cyan-300/70" />
+                  <span className="h-1 w-1 rounded-full bg-white/40" />
+                </div>
               </div>
             </div>
           </div>
@@ -405,17 +493,22 @@ export default function AboutPage() {
               ].map(({ title, description, Icon }) => (
                 <div
                   key={title}
-                  className="group rounded-2xl border border-slate-100 bg-[#F8FBFF] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-[0_15px_35px_rgba(37,99,235,0.08)]"
+                  className="group relative isolate overflow-hidden rounded-2xl border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-5 shadow-[0_10px_30px_rgba(15,35,70,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:from-white hover:via-white hover:to-[#F0F6FF] hover:shadow-[0_18px_40px_rgba(15,45,90,0.11)]"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full border border-blue-100/80 bg-linear-to-br from-blue-100/50 to-cyan-100/20 opacity-70 transition-transform duration-500 group-hover:scale-110"
+                  />
+
+                  <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
                     <Icon size={22} />
                   </div>
 
-                  <h3 className="mt-4 text-base font-bold text-[#0B1B3A]">
+                  <h3 className="relative mt-4 text-base font-bold text-[#0B1B3A]">
                     {title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                  <p className="relative mt-2 text-sm leading-6 text-slate-600">
                     {description}
                   </p>
                 </div>
@@ -566,114 +659,156 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {/* Mission card */}
-            <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.07] p-6 shadow-[0_12px_35px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-blue-300/40 hover:bg-white/11 hover:shadow-[0_22px_45px_rgba(0,0,0,0.18)] sm:p-7">
-              <div className="absolute right-5 top-5 text-xs font-bold tracking-[0.18em] text-white/25 transition-colors duration-300 group-hover:text-cyan-200/70">
-                01
+            <article className="group relative flex min-h-92.5 flex-col overflow-hidden rounded-[26px] border border-white/15 bg-linear-to-br from-white/12 via-white/[0.07] to-white/[0.035] p-7 shadow-[0_18px_45px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-blue-200/35 hover:shadow-[0_25px_55px_rgba(0,0,0,0.2)] sm:p-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-7 -top-7 text-white/4.5 transition-all duration-700 group-hover:rotate-6 group-hover:scale-105 group-hover:text-white/7.5"
+              >
+                <Target size={190} strokeWidth={0.8} />
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-300/20 bg-blue-400/15 text-cyan-300 transition-all duration-300 group-hover:scale-110 group-hover:border-cyan-200/40 group-hover:bg-cyan-300 group-hover:text-[#071D40]">
-                <Target size={24} strokeWidth={1.8} />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full border border-white/[0.07]"
+              />
+
+              <div className="relative flex items-center justify-between">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-200/20 bg-blue-300/15 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all duration-300 group-hover:border-cyan-200/40 group-hover:bg-cyan-300/20">
+                  <Target size={27} strokeWidth={1.7} />
+                </div>
+
+                <span className="text-xs font-bold tracking-[0.2em] text-white/35">
+                  01
+                </span>
               </div>
 
-              <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
-                What we do
-              </p>
+              <div className="relative mt-9">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
+                  What we do
+                </p>
 
-              <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
-                Our Mission
-              </h3>
+                <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">
+                  Our Mission
+                </h3>
 
-              <p className="mt-3 flex-1 text-sm leading-7 text-blue-100/80">
-                To simplify property management through accessible and
-                innovative technology, helping landlords, tenants and
-                property teams manage their responsibilities more
-                efficiently.
-              </p>
+                <p className="mt-4 text-sm leading-7 text-blue-100/80">
+                  To simplify property management through accessible and
+                  innovative technology, helping landlords, tenants and
+                  property teams manage their responsibilities more
+                  efficiently.
+                </p>
+              </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-xs font-medium text-blue-200/70">
+              <div className="relative mt-auto pt-8">
+                <div className="h-px w-full bg-linear-to-r from-blue-300/30 via-white/15 to-transparent" />
+
+                <p className="mt-4 text-xs font-medium text-blue-200/80">
                   Simpler everyday management
-                </span>
-
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-cyan-200 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-cyan-300 group-hover:text-[#071D40]">
-                  <ArrowUpRight size={17} />
-                </span>
+                </p>
               </div>
 
               <div className="absolute bottom-0 left-0 h-0.75 w-0 bg-linear-to-r from-blue-400 to-cyan-300 transition-all duration-500 group-hover:w-full" />
             </article>
 
             {/* Vision card */}
-            <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.07] p-6 shadow-[0_12px_35px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-cyan-300/40 hover:bg-white/11 hover:shadow-[0_22px_45px_rgba(0,0,0,0.18)] sm:p-7">
-              <div className="absolute right-5 top-5 text-xs font-bold tracking-[0.18em] text-white/25 transition-colors duration-300 group-hover:text-cyan-200/70">
-                02
+            <article className="group relative flex min-h-92.5 flex-col overflow-hidden rounded-[26px] border border-white/15 bg-linear-to-br from-white/12 via-white/[0.07] to-white/[0.035] p-7 shadow-[0_18px_45px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/35 hover:shadow-[0_25px_55px_rgba(0,0,0,0.2)] sm:p-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-7 -top-7 text-white/4.5 transition-all duration-700 group-hover:rotate-6 group-hover:scale-105 group-hover:text-white/7.5"
+              >
+                <Eye size={190} strokeWidth={0.8} />
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-400/15 text-cyan-300 transition-all duration-300 group-hover:scale-110 group-hover:border-cyan-200/40 group-hover:bg-cyan-300 group-hover:text-[#071D40]">
-                <Eye size={24} strokeWidth={1.8} />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full border border-white/[0.07]"
+              />
+
+              <div className="relative flex items-center justify-between">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-200/20 bg-cyan-300/15 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all duration-300 group-hover:border-cyan-200/40 group-hover:bg-cyan-300/20">
+                  <Eye size={27} strokeWidth={1.7} />
+                </div>
+
+                <span className="text-xs font-bold tracking-[0.2em] text-white/35">
+                  02
+                </span>
               </div>
 
-              <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
-                Where we are going
-              </p>
+              <div className="relative mt-9">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
+                  Where we are going
+                </p>
 
-              <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
-                Our Vision
-              </h3>
+                <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">
+                  Our Vision
+                </h3>
 
-              <p className="mt-3 flex-1 text-sm leading-7 text-blue-100/80">
-                To become a trusted property management platform recognized
-                for its simplicity, reliability and ability to create a
-                better experience for everyone involved.
-              </p>
+                <p className="mt-4 text-sm leading-7 text-blue-100/80">
+                  To become a trusted property management platform recognized
+                  for its simplicity, reliability and ability to create a
+                  better experience for everyone involved.
+                </p>
+              </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-xs font-medium text-blue-200/70">
+              <div className="relative mt-auto pt-8">
+                <div className="h-px w-full bg-linear-to-r from-cyan-300/30 via-white/15 to-transparent" />
+
+                <p className="mt-4 text-xs font-medium text-blue-200/80">
                   A better property experience
-                </span>
-
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-cyan-200 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-cyan-300 group-hover:text-[#071D40]">
-                  <ArrowUpRight size={17} />
-                </span>
+                </p>
               </div>
 
               <div className="absolute bottom-0 left-0 h-0.75 w-0 bg-linear-to-r from-cyan-400 to-sky-300 transition-all duration-500 group-hover:w-full" />
             </article>
 
             {/* Commitment card */}
-            <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.07] p-6 shadow-[0_12px_35px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:border-blue-300/40 hover:bg-white/11 hover:shadow-[0_22px_45px_rgba(0,0,0,0.18)] sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-[calc(50%-0.5rem)] lg:col-span-1 lg:max-w-none sm:p-7">
-              <div className="absolute right-5 top-5 text-xs font-bold tracking-[0.18em] text-white/25 transition-colors duration-300 group-hover:text-cyan-200/70">
-                03
+            <article className="group relative flex min-h-92.5 flex-col overflow-hidden rounded-[26px] border border-white/15 bg-linear-to-br from-white/12 via-white/[0.07] to-white/[0.035] p-7 shadow-[0_18px_45px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-blue-200/35 hover:shadow-[0_25px_55px_rgba(0,0,0,0.2)] sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-[calc(50%-0.625rem)] lg:col-span-1 lg:max-w-none sm:p-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-7 -top-7 text-white/4.5 transition-all duration-700 group-hover:rotate-6 group-hover:scale-105 group-hover:text-white/7.5"
+              >
+                <HeartHandshake size={190} strokeWidth={0.8} />
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-300/20 bg-blue-400/15 text-cyan-300 transition-all duration-300 group-hover:scale-110 group-hover:border-cyan-200/40 group-hover:bg-cyan-300 group-hover:text-[#071D40]">
-                <HeartHandshake size={24} strokeWidth={1.8} />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full border border-white/[0.07]"
+              />
+
+              <div className="relative flex items-center justify-between">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-200/20 bg-blue-300/15 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,0.12)] transition-all duration-300 group-hover:border-cyan-200/40 group-hover:bg-cyan-300/20">
+                  <HeartHandshake size={27} strokeWidth={1.7} />
+                </div>
+
+                <span className="text-xs font-bold tracking-[0.2em] text-white/35">
+                  03
+                </span>
               </div>
 
-              <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
-                What you can expect
-              </p>
+              <div className="relative mt-9">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
+                  What you can expect
+                </p>
 
-              <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
-                Our Commitment
-              </h3>
+                <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">
+                  Our Commitment
+                </h3>
 
-              <p className="mt-3 flex-1 text-sm leading-7 text-blue-100/80">
-                We are committed to building a dependable and user-friendly
-                platform that puts people first, supports better organization
-                and continues to improve with their needs.
-              </p>
+                <p className="mt-4 text-sm leading-7 text-blue-100/80">
+                  We are committed to building a dependable and user-friendly
+                  platform that puts people first, supports better organization
+                  and continues to improve with their needs.
+                </p>
+              </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-xs font-medium text-blue-200/70">
+              <div className="relative mt-auto pt-8">
+                <div className="h-px w-full bg-linear-to-r from-blue-300/30 via-white/15 to-transparent" />
+
+                <p className="mt-4 text-xs font-medium text-blue-200/80">
                   People at the center
-                </span>
-
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-cyan-200 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-cyan-300 group-hover:text-[#071D40]">
-                  <ArrowUpRight size={17} />
-                </span>
+                </p>
               </div>
 
               <div className="absolute bottom-0 left-0 h-0.75 w-0 bg-linear-to-r from-blue-400 to-cyan-300 transition-all duration-500 group-hover:w-full" />
@@ -683,7 +818,7 @@ export default function AboutPage() {
       </section>
 
       {/* What We Believe In */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="relative mx-auto max-w-7xl overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
         <SectionHeading
           badge="What we believe in"
           title={
@@ -703,17 +838,29 @@ export default function AboutPage() {
           {values.map(({ title, description, Icon, number, highlight }) => (
             <article
               key={title}
-              className="group relative flex min-h-72.5 flex-col overflow-hidden rounded-[26px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_rgba(15,64,130,0.035)] transition-all duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-[0_22px_50px_rgba(37,99,235,0.10)] sm:p-7"
+              className="group relative flex min-h-72.5 flex-col overflow-hidden rounded-3xl border border-[#DCE4EF] bg-linear-to-br from-white via-[#F8FAFD] to-[#EEF3F9] p-6 shadow-[0_8px_28px_rgba(15,35,70,0.045)] transition-all duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-[0_20px_45px_rgba(15,45,90,0.11)] sm:p-7"
             >
-              {/* Soft background decoration */}
-              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-blue-50 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full border border-[#D9E3F0]/70"
+              />
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-2 -top-2 h-24 w-24 rounded-full border border-[#D9E3F0]/60"
+              />
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute right-0 top-0 h-28 w-28 rounded-bl-[90px] bg-linear-to-bl from-[#E8EEF7]/80 to-transparent"
+              />
 
               <div className="relative flex items-center justify-between">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-100 bg-linear-to-br from-blue-50 to-sky-100 text-blue-600 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
-                  <Icon size={26} strokeWidth={1.8} />
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#102B50] text-white shadow-[0_8px_18px_rgba(16,43,80,0.18)] transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-blue-700">
+                  <Icon size={25} strokeWidth={1.8} />
                 </div>
 
-                <span className="text-xs font-bold tracking-[0.18em] text-slate-300 transition-colors duration-300 group-hover:text-blue-500">
+                <span className="text-xs font-bold tracking-[0.2em] text-slate-300 transition-colors duration-300 group-hover:text-blue-600">
                   {number}
                 </span>
               </div>
@@ -729,13 +876,16 @@ export default function AboutPage() {
               </div>
 
               <div className="relative mt-auto pt-6">
-                <div className="flex items-center gap-2 border-t border-slate-100 pt-4">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-                  <span className="text-xs font-semibold text-blue-700">
+                <div className="flex items-center gap-2 border-t border-[#DFE6EF] pt-4">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+
+                  <span className="text-xs font-semibold text-[#294B76]">
                     {highlight}
                   </span>
                 </div>
               </div>
+
+              <div className="absolute bottom-0 left-0 h-1 w-0 rounded-full bg-linear-to-r from-[#102B50] to-blue-600 transition-all duration-500 group-hover:w-full" />
             </article>
           ))}
         </div>
@@ -750,7 +900,7 @@ export default function AboutPage() {
             badge="Everything working together"
             title={
               <>
-                One platform for the work  <br /> behind 
+                One platform for the work <br /> behind
                 <span className="bg-linear-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
                   &nbsp; every property.
                 </span>
@@ -773,8 +923,8 @@ export default function AboutPage() {
                   <ImageFrame
                     src={image}
                     alt={title}
-                    className="aspect-[1.35/0.95] w-full"
-                    imageClassName="object-contain p-4"
+                    className="aspect-3/2 w-full"
+                    imageClassName="object-cover p-0"
                   />
 
                   <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/90 px-3 py-1 text-[10px] font-bold tracking-widest text-blue-600 shadow-sm">

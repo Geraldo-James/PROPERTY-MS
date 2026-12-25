@@ -9,6 +9,8 @@ import {
   UserRoundCheck,
 } from "lucide-react";
 
+import { useNavigate } from "react-router-dom";
+
 const features = [
   {
     title: "Property Management",
@@ -49,6 +51,17 @@ const features = [
 ];
 
 export default function FeaturesSection() {
+  const navigate = useNavigate();
+
+  const handleExploreFeatures = () => {
+    navigate("/features");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section
       id="features"
@@ -87,13 +100,15 @@ export default function FeaturesSection() {
             business efficiently from one simple platform.
           </p>
 
-          <a
-            href="/features"
+          {/* Explore Features Button */}
+          <button
+            type="button"
+            onClick={handleExploreFeatures}
             className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-linear-to-r from-blue-600 to-sky-500 px-6 py-3 text-base font-semibold text-white shadow-[0_7px_20px_rgba(37,99,235,0.22)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_11px_26px_rgba(37,99,235,0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
           >
             Explore Features
             <ArrowRight size={17} />
-          </a>
+          </button>
         </div>
 
         {/* MIDDLE: Six feature items */}

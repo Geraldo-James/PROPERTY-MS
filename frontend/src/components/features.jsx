@@ -63,6 +63,15 @@ const Badge = ({ icon: Icon, children, dark = false }) => (
   </div>
 );
 
+const SectionBadge = ({ icon: Icon = Sparkles, children }) => (
+  <span className="group inline-flex items-center gap-3 rounded-full border border-blue-100/90 bg-white/90 py-1.5 pl-1.5 pr-5 text-sm font-medium tracking-wide text-[#0B1B3A] shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-md hover:shadow-blue-900/10">
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-md transition-transform duration-300 group-hover:rotate-3">
+      <Icon size={21} strokeWidth={2.2} />
+    </span>
+    <span>{children}</span>
+  </span>
+);
+
 const Heading = ({
   badge,
   icon,
@@ -77,9 +86,9 @@ const Heading = ({
       align === "center" ? "mx-auto text-center" : "text-left"
     }`}
   >
-    <Badge icon={icon} dark={dark}>
+    <SectionBadge icon={icon}>
       {badge}
-    </Badge>
+    </SectionBadge>
 
     <h2
       className={`mt-6 text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-[42px] ${

@@ -1,5 +1,5 @@
-
 import Hero_Image from "../assets/Twilight_Luxury_Villa_and_Reflective_Driveway.png";
+import { Link } from "react-router-dom";
 import {
   ChevronDown,
   ShieldCheck,
@@ -89,19 +89,31 @@ export function Hero() {
               units, tenancies and payments with ease.
             </p>
 
-            {/* Place your existing hero buttons here */}
+            {/* Hero buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button className="inline-flex items-center gap-[clamp(0.5rem,1vw,0.75rem)] rounded-full bg-linear-to-r from-blue-600 to-sky-500 px-[clamp(1.1rem,2vw,1.75rem)] py-[clamp(0.7rem,1.2vw,1rem)] text-[clamp(0.8rem,1.1vw,1rem)] cursor-pointer font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <Link
+                to="/register"
+                onClick={() =>
+                  window.scrollTo({ top: 0, behavior: "smooth" })
+                }
+                className="inline-flex items-center gap-[clamp(0.5rem,1vw,0.75rem)] rounded-full bg-linear-to-r from-blue-600 to-sky-500 px-[clamp(1.1rem,2vw,1.75rem)] py-[clamp(0.7rem,1.2vw,1rem)] text-[clamp(0.8rem,1.1vw,1rem)] cursor-pointer font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              >
                 Get Started
                 <ArrowRight size="clamp(16px, 1.4vw, 20px)" />
-              </button>
+              </Link>
 
-              <button className="inline-flex items-center gap-[clamp(0.5rem,1vw,0.75rem)] rounded-full border border-[#42D4FF] bg-white/10 px-[clamp(1.1rem,2vw,1.75rem)] py-[clamp(0.65rem,1.1vw,0.75rem)] text-[clamp(0.8rem,1.1vw,1rem)] cursor-pointer font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white/20">
+              <Link
+                to="/features"
+                onClick={() =>
+                  window.scrollTo({ top: 0, behavior: "smooth" })
+                }
+                className="inline-flex items-center gap-[clamp(0.5rem,1vw,0.75rem)] rounded-full border border-[#42D4FF] bg-white/10 px-[clamp(1.1rem,2vw,1.75rem)] py-[clamp(0.65rem,1.1vw,0.75rem)] text-[clamp(0.8rem,1.1vw,1rem)] cursor-pointer font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white/20"
+              >
                 <span className="flex h-[clamp(1.8rem,2.6vw,2.25rem)] w-[clamp(1.8rem,2.6vw,2.25rem)] items-center justify-center rounded-full bg-white text-blue-600">
                   <Play size="clamp(13px, 1.1vw, 16px)" fill="currentColor" />
                 </span>
                 Watch Demo
-              </button>
+              </Link>
 
               <div className="mt-8 flex w-full flex-nowrap items-center gap-[clamp(0.6rem,1vw,1rem)]">
                 {/* Overlapping portrait images */}

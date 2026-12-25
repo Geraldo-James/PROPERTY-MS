@@ -1,7 +1,6 @@
 
 import {
   ArrowRight,
-  ArrowUpRight,
   Building2,
   House,
   Users,
@@ -21,16 +20,40 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+import { useNavigate } from "react-router-dom";
+
 export default function Home_Footer() {
+  const navigate = useNavigate();
+
   const currentYear = new Date().getFullYear();
 
+  // Reusable navigation function with smooth scroll
+  const handleNavigation = (path) => (event) => {
+    event.preventDefault();
+
+    navigate(path);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  // Smoothly scroll to the top of the current page
+  const handleBackToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   const quickLinks = [
-    { name: "Home", href: "#" },
-    { name: "About Us", href: "#about" },
-    { name: "Features", href: "#features" },
-    { name: "Properties", href: "#properties" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "About Us", href: "/about" },
+    { name: "Features", href: "/features" },
+    { name: "Properties", href: "/properties" },
+    { name: "Pricing", href: "/pricing" },
+    { name: "Contact", href: "/contact" },
   ];
 
   const services = [
@@ -42,10 +65,10 @@ export default function Home_Footer() {
   ];
 
   const supportLinks = [
-    { name: "Help & Support", href: "#contact" },
-    { name: "FAQs", href: "#faq" },
-    { name: "Privacy Policy", href: "#privacy" },
-    { name: "Terms & Conditions", href: "#terms" },
+    { name: "Help & Support", href: "/contact" },
+    { name: "FAQs", href: "/faq" },
+    { name: "Privacy Policy", href: "/privacy-policy" },
+    { name: "Terms & Conditions", href: "/terms-and-conditions" },
   ];
 
   const socialLinks = [
@@ -84,8 +107,10 @@ export default function Home_Footer() {
             </div>
           </div>
 
+          {/* Get Started */}
           <a
-            href="#contact"
+            href="/register"
+            onClick={handleNavigation("/register")}
             className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-sky-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             Get Started
@@ -102,7 +127,11 @@ export default function Home_Footer() {
           {/* Brand Information */}
           <div className="col-span-2 lg:col-span-4">
 
-            <a href="#" className="mb-5 inline-flex items-center gap-2">
+            <a
+              href="/"
+              onClick={handleNavigation("/")}
+              className="mb-5 inline-flex items-center gap-2"
+            >
               <img
                 src="../Gradient_Blue_House_Logo_with_Swoosh.png"
                 alt="PropertyMS Logo"
@@ -162,7 +191,7 @@ export default function Home_Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Quick Links / Explore */}
           <div className="min-w-0 lg:col-span-2">
             <h3 className="mb-6 text-sm font-bold uppercase tracking-wider text-white">
               Explore
@@ -173,6 +202,7 @@ export default function Home_Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
+                    onClick={handleNavigation(link.href)}
                     className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors duration-300 hover:text-sky-400"
                   >
                     <ChevronRight
@@ -186,7 +216,7 @@ export default function Home_Footer() {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Services / Display Only - No Links */}
           <div className="min-w-0 lg:col-span-2">
             <h3 className="mb-6 text-sm font-bold uppercase tracking-wider text-white">
               Our Solutions
@@ -197,18 +227,16 @@ export default function Home_Footer() {
                 const Icon = service.icon;
 
                 return (
-                  <li key={service.name}>
-                    <a
-                      href="#features"
-                      className="group inline-flex items-center gap-3 text-sm text-slate-400 transition-colors duration-300 hover:text-sky-400"
-                    >
-                      <Icon
-                        size={17}
-                        strokeWidth={1.8}
-                        className="shrink-0 text-blue-400 transition-transform duration-300 group-hover:scale-110"
-                      />
-                      {service.name}
-                    </a>
+                  <li
+                    key={service.name}
+                    className="group inline-flex items-center gap-3 text-sm text-slate-400"
+                  >
+                    <Icon
+                      size={17}
+                      strokeWidth={1.8}
+                      className="shrink-0 text-blue-400 transition-transform duration-300 group-hover:scale-110"
+                    />
+                    {service.name}
                   </li>
                 );
               })}
@@ -226,6 +254,7 @@ export default function Home_Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
+                    onClick={handleNavigation(link.href)}
                     className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors duration-300 hover:text-sky-400"
                   >
                     <ChevronRight
@@ -239,7 +268,7 @@ export default function Home_Footer() {
             </ul>
           </div>
 
-          {/* Contact Information */}
+          {/* Contact Information / Get in Touch */}
           <div className="min-w-0 lg:col-span-2">
             <h3 className="mb-6 text-sm font-bold uppercase tracking-wider text-white">
               Get in Touch
@@ -252,7 +281,8 @@ export default function Home_Footer() {
             <div className="flex flex-col gap-5">
 
               <a
-                href="#contact"
+                href="/contact"
+                onClick={handleNavigation("/contact")}
                 className="group flex items-start gap-3 text-sm text-slate-400 transition-colors hover:text-sky-400"
               >
                 <Headset
@@ -271,7 +301,8 @@ export default function Home_Footer() {
               </a>
 
               <a
-                href="#contact"
+                href="/contact"
+                onClick={handleNavigation("/contact")}
                 className="group flex items-start gap-3 text-sm text-slate-400 transition-colors hover:text-sky-400"
               >
                 <Mail
@@ -290,7 +321,8 @@ export default function Home_Footer() {
               </a>
 
               <a
-                href="#contact"
+                href="/contact"
+                onClick={handleNavigation("/contact")}
                 className="group flex items-start gap-3 text-sm text-slate-400 transition-colors hover:text-sky-400"
               >
                 <Phone
@@ -309,7 +341,8 @@ export default function Home_Footer() {
               </a>
 
               <a
-                href="#contact"
+                href="/contact"
+                onClick={handleNavigation("/contact")}
                 className="group flex items-start gap-3 text-sm text-slate-400 transition-colors hover:text-sky-400"
               >
                 <MapPin
@@ -346,21 +379,24 @@ export default function Home_Footer() {
             <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-500 sm:gap-7">
 
               <a
-                href="#privacy"
+                href="/privacy-policy"
+                onClick={handleNavigation("/privacy-policy")}
                 className="transition-colors hover:text-sky-400"
               >
                 Privacy Policy
               </a>
 
               <a
-                href="#terms"
+                href="/terms-and-conditions"
+                onClick={handleNavigation("/terms-and-conditions")}
                 className="transition-colors hover:text-sky-400"
               >
                 Terms of Use
               </a>
 
-              <a
-                href="#"
+              <button
+                type="button"
+                onClick={handleBackToTop}
                 className="group inline-flex items-center gap-1.5 font-medium text-slate-300 transition-colors hover:text-sky-400"
               >
                 Back to top
@@ -368,7 +404,7 @@ export default function Home_Footer() {
                   size={14}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
-              </a>
+              </button>
 
             </div>
           </div>

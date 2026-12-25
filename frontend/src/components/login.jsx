@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Building2,
@@ -20,50 +20,123 @@ import {
   UserRound,
 } from "lucide-react";
 
-export default function LoginPage({ onLogin }) {
+import api from "../services/api.js";
+import { useAuth } from "../context/AuthContext.jsx";
+
+export default function LoginPage() {
+  const navigate = useNavigate();
+
+  // Access the shared authentication function
+  const { refreshUser } = useAuth();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
 
+  // Handle login
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess(false);
 
-    if (!email.trim() || !password.trim()) {
+    if (loading) return;
+
+    setError("");
+
+    // 1. Validate required fields
+    if (!email.trim() || password.length === 0) {
       setError("Please enter your email address and password.");
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
+    // 2. Validate email format
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!onLogin) {
-      setError("The login service has not been connected yet.");
+    if (!emailPattern.test(email.trim())) {
+      setError("Please enter a valid email address.");
       return;
     }
 
     try {
       setLoading(true);
 
-      await onLogin({
-        email: email.trim(),
-        password,
-        rememberMe,
-      });
+      // 3. Prepare login data
+      const loginData = {
+        email: email.trim().toLowerCase(),
+        user_password: password,
+        remember_me: rememberMe,
+      };
 
-      setSuccess(true);
+      // 4. Send login credentials to backend
+      const response = await api.post("/login", loginData);
+
+      // 5. Confirm successful login
+      if (response.status === 200) {
+
+        // 6. Refresh shared authentication state
+        // This also retrieves the currently logged-in user's details
+        const user = await refreshUser();
+
+        // 7. Confirm that the user's session was verified
+        if (!user) {
+          setError(
+            "Your login was successful, but we couldn't verify your session. Please try again."
+          );
+          return;
+        }
+
+        // 8. Determine the appropriate dashboard
+        const dashboardRoutes = {
+          landlord: "/landlord/dashboard",
+          tenant: "/tenant/dashboard",
+          admin: "/admin/dashboard",
+        };
+
+        const dashboardPath = dashboardRoutes[user?.user_role];
+
+        // 9. Check whether the user's role is supported
+        if (!dashboardPath) {
+          setError(
+            "Your account role could not be identified. Please contact support."
+          );
+          return;
+        }
+
+        // 10. Redirect according to the user's role
+        navigate(dashboardPath, { replace: true });
+      }
+
     } catch (err) {
-      setError(
-        err?.message ||
-          "Unable to sign in. Please check your details and try again."
-      );
+
+      if (err.response) {
+        const status = err.response.status;
+        const serverMessage = err.response.data?.message;
+
+        if (status === 400) {
+          setError(serverMessage || "Please check your login details.");
+        } else if (status === 401) {
+          setError(serverMessage || "Invalid email or password.");
+        } else if (status === 403) {
+          setError("You do not have permission to access this account.");
+        } else if (status === 429) {
+          setError("Too many login attempts. Please try again later.");
+        } else if (status >= 500) {
+          setError("A server error occurred. Please try again later.");
+        } else {
+          setError(serverMessage || "Unable to sign in. Please try again.");
+        }
+
+      } else if (err.code === "ECONNABORTED") {
+        setError("The request took too long. Please try again.");
+
+      } else if (err.request) {
+        setError("Unable to reach the server. Please check your connection.");
+
+      } else {
+        setError("Unable to sign in. Please try again.");
+      }
+
     } finally {
       setLoading(false);
     }
@@ -232,7 +305,6 @@ export default function LoginPage({ onLogin }) {
             {/* Mobile Brand */}
             <div className="mb-12 flex items-center justify-between lg:hidden">
 
-              {/* User-Centric Mobile Identity */}
               <Link to="/" className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-[#0B1B3A] shadow-sm">
                   <UserRound size={23} strokeWidth={1.8} />
@@ -297,19 +369,12 @@ export default function LoginPage({ onLogin }) {
                 </div>
               )}
 
-              {/* Success Message */}
-              {success && (
-                <div
-                  role="status"
-                  className="mb-6 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm leading-5 text-emerald-700"
-                >
-                  <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
-                  <p>Login successful.</p>
-                </div>
-              )}
-
               {/* Login Form */}
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-6"
+                noValidate
+              >
 
                 {/* Email Field */}
                 <div>
@@ -337,7 +402,10 @@ export default function LoginPage({ onLogin }) {
                       required
                       placeholder="you@example.com"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setError("");
+                      }}
                       aria-describedby={error ? "login-error" : undefined}
                       className="h-13.5 w-full rounded-xl border border-slate-200 bg-white pl-12 pr-4 text-[14px] text-[#0B1B3A] shadow-sm shadow-slate-900/2 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                     />
@@ -377,7 +445,10 @@ export default function LoginPage({ onLogin }) {
                       required
                       placeholder="Enter your password"
                       value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        setError("");
+                      }}
                       aria-describedby={error ? "login-error" : undefined}
                       className="h-13.5 w-full rounded-xl border border-slate-200 bg-white pl-12 pr-12 text-[14px] text-[#0B1B3A] shadow-sm shadow-slate-900/2 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                     />

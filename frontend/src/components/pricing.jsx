@@ -1,5 +1,6 @@
-
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -191,12 +192,15 @@ const faqs = [
   },
 ];
 
-function Eyebrow({ icon: Icon, children }) {
+function Eyebrow({ icon: Icon = Sparkles, children }) {
   return (
-    <div className="inline-flex items-center gap-2.5 rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.13em] text-blue-700 shadow-sm">
-      <Icon size={15} strokeWidth={2.2} />
-      {children}
-    </div>
+    <span className="group inline-flex items-center gap-3 rounded-full border border-blue-100/90 bg-white/90 py-1.5 pl-1.5 pr-5 text-sm font-medium tracking-wide text-[#0B1B3A] shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-md hover:shadow-blue-900/10">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-md transition-transform duration-300 group-hover:rotate-3">
+        <Icon size={21} strokeWidth={2.2} />
+      </span>
+
+      <span>{children}</span>
+    </span>
   );
 }
 
@@ -222,16 +226,20 @@ function Feature({ children }) {
       <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
         <Check size={13} strokeWidth={3} />
       </span>
+
       {children}
     </li>
   );
 }
 
-function PricingCard({ plan, yearly }) {
+/* PRICING CARD */
+function PricingCard({ plan, yearly, handleNavigation }) {
   const Icon = plan.icon;
   const price = yearly ? plan.yearly : plan.monthly;
   const isPopular = plan.popular;
   const isEnterprise = plan.name === "Enterprise";
+
+  const destination = isEnterprise ? "/contact" : "/register";
 
   return (
     <article
@@ -358,11 +366,8 @@ function PricingCard({ plan, yearly }) {
 
         <div className="mt-auto pt-8">
           <a
-            href={
-              isEnterprise
-                ? "mailto:info@propertyms.com?subject=Enterprise%20Enquiry"
-                : "/register"
-            }
+            href={destination}
+            onClick={handleNavigation(destination)}
             className={`group/button flex w-full items-center justify-center gap-2.5 rounded-xl px-5 py-4 text-sm font-bold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
               isPopular
                 ? "bg-blue-600 text-white shadow-lg shadow-blue-600/20 hover:bg-blue-700 hover:shadow-xl"
@@ -388,6 +393,7 @@ function PricingCard({ plan, yearly }) {
   );
 }
 
+/* COMPARISON VALUE */
 function ComparisonValue({ value, featured }) {
   if (value === true) {
     return (
@@ -420,7 +426,8 @@ function ComparisonValue({ value, featured }) {
   );
 }
 
-function ComparisonTable() {
+/* COMPARISON TABLE */
+function ComparisonTable({ handleNavigation }) {
   return (
     <div className="mt-14">
       <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -552,6 +559,7 @@ function ComparisonTable() {
               <div className="flex items-center justify-center border-l border-slate-200 p-3">
                 <a
                   href="/register"
+                  onClick={handleNavigation("/register")}
                   className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-[#0B1B3A] transition hover:border-blue-500 hover:text-blue-700"
                 >
                   Get started
@@ -561,6 +569,7 @@ function ComparisonTable() {
               <div className="flex items-center justify-center border-l border-slate-200 bg-blue-50/80 p-3">
                 <a
                   href="/register"
+                  onClick={handleNavigation("/register")}
                   className="rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-blue-600/15 transition hover:bg-blue-700"
                 >
                   Get started
@@ -569,7 +578,8 @@ function ComparisonTable() {
 
               <div className="flex items-center justify-center border-l border-slate-200 p-3">
                 <a
-                  href="mailto:info@propertyms.com?subject=Enterprise%20Enquiry"
+                  href="/contact"
+                  onClick={handleNavigation("/contact")}
                   className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-[#0B1B3A] transition hover:border-blue-500 hover:text-blue-700"
                 >
                   Contact us
@@ -587,9 +597,24 @@ function ComparisonTable() {
   );
 }
 
+/* PRICING PAGE */
 export default function Pricing() {
+  const navigate = useNavigate();
+
   const [yearly, setYearly] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+
+  /* PAGE NAVIGATION */
+  const handleNavigation = (path) => (event) => {
+    event.preventDefault();
+
+    navigate(path);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <main className="overflow-hidden bg-[#F8FAFD] text-[#0B1B3A]">
@@ -618,7 +643,6 @@ export default function Pricing() {
         <div className="pointer-events-none absolute -bottom-48 left-[25%] h-125 w-125 rounded-full bg-blue-600/20 blur-[120px]" />
         <div className="pointer-events-none absolute right-[10%] top-[20%] h-64 w-64 rounded-full bg-cyan-500/15 blur-[100px]" />
 
-        {/* Reduced vertical padding to move the hero content further upward */}
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-12 lg:py-14">
 
           {/* HERO CONTENT */}
@@ -903,6 +927,7 @@ export default function Pricing() {
                 key={plan.name}
                 plan={plan}
                 yearly={yearly}
+                handleNavigation={handleNavigation}
               />
             ))}
           </div>
@@ -910,7 +935,8 @@ export default function Pricing() {
           <p className="mt-9 text-center text-sm leading-7 text-slate-500">
             Not sure which plan to choose?{" "}
             <a
-              href="mailto:info@propertyms.com"
+              href="/contact"
+              onClick={handleNavigation("/contact")}
               className="font-bold text-blue-700 underline decoration-blue-200 underline-offset-4 hover:text-blue-900"
             >
               Talk to our team
@@ -937,7 +963,7 @@ export default function Pricing() {
             description="A clear breakdown of the features and services available across our subscription plans."
           />
 
-          <ComparisonTable />
+          <ComparisonTable handleNavigation={handleNavigation} />
         </div>
       </section>
 
@@ -971,6 +997,7 @@ export default function Pricing() {
 
                 <a
                   href="/register"
+                  onClick={handleNavigation("/register")}
                   className="group mt-8 inline-flex items-center gap-3 rounded-xl bg-white px-6 py-4 text-sm font-bold text-[#0B1B3A] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-50"
                 >
                   Start your free trial
@@ -1052,7 +1079,8 @@ export default function Pricing() {
               </p>
 
               <a
-                href="mailto:info@propertyms.com"
+                href="/contact"
+                onClick={handleNavigation("/contact")}
                 className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:text-blue-900"
               >
                 Contact support
@@ -1135,6 +1163,7 @@ export default function Pricing() {
 
           <a
             href="/register"
+            onClick={handleNavigation("/register")}
             className="group inline-flex shrink-0 items-center gap-3 rounded-xl bg-white px-6 py-4 text-sm font-bold text-[#0B1B3A] transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-50"
           >
             Get started today

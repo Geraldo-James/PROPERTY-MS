@@ -1,4 +1,3 @@
-
 import {
   MapPin,
   BedDouble,
@@ -10,6 +9,7 @@ import {
   Building2,
 } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const properties = [
   {
@@ -36,20 +36,20 @@ const properties = [
     image: "/images/luxury-apartment.jpg",
     type: "Residential",
   },
-  
-{
-  id: 3,
-  name: "Commercial Space",
-  location: "Ring Road, Accra, Ghana",
-  bedrooms: 1,
-  bathrooms: null,
-  area: "1,500 sq ft",
-  price: "GHC 850,000",
-  status: "Available",
-  listingType: "Sale",
-  image: "/images/commercial-space.jpg",
-  type: "Commercial",
-},
+
+  {
+    id: 3,
+    name: "Commercial Space",
+    location: "Ring Road, Accra, Ghana",
+    bedrooms: 1,
+    bathrooms: null,
+    area: "1,500 sq ft",
+    price: "GHC 850,000",
+    status: "Available",
+    listingType: "Sale",
+    image: "/images/commercial-space.jpg",
+    type: "Commercial",
+  },
 
   {
     id: 4,
@@ -87,7 +87,6 @@ const properties = [
     image: "/images/office-suite.jpg",
     type: "Commercial",
   },
- 
 ];
 
 function PropertyCard({ property }) {
@@ -197,10 +196,12 @@ function PropertyCard({ property }) {
           )}
           {property.type}
         </span>
-<h3 className="line-clamp-2 text-lg font-bold
-  leading-6 tracking-tight text-[#0B1B3A]">
-  {property.name}
-</h3>
+
+        <h3 className="line-clamp-2 text-lg font-bold
+          leading-6 tracking-tight text-[#0B1B3A]">
+          {property.name}
+        </h3>
+
         {/* Location */}
         <div className="mt-2 flex min-w-0 items-start gap-2
           text-sm leading-5 text-slate-500">
@@ -238,53 +239,72 @@ function PropertyCard({ property }) {
 
         {/* Price and button stay aligned across cards */}
         <div className="mt-auto pt-5">
-           <p className="text-xs font-medium text-slate-500">
-    {property.listingType === "Sale" ? "Asking price" : "Monthly rent"}
-  </p>
+          <p className="text-xs font-medium text-slate-500">
+            {property.listingType === "Sale" ? "Asking price" : "Monthly rent"}
+          </p>
 
-  <p className="mt-1 text-xl font-bold tracking-tight
-    text-[#0875F5] sm:text-2xl">
-    {property.price}
-    {property.listingType !== "Sale" && (
-      <span className="ml-1 text-sm font-medium text-slate-500">
-        / month
-      </span>
-    )}
-  </p>
+          <p className="mt-1 text-xl font-bold tracking-tight
+            text-[#0875F5] sm:text-2xl">
+            {property.price}
+            {property.listingType !== "Sale" && (
+              <span className="ml-1 text-sm font-medium text-slate-500">
+                / month
+              </span>
+            )}
+          </p>
 
-         
-    <button
-    type="button"
-    disabled={!isAvailable}
-    onClick={() => {
-        if (isAvailable) {
-        window.location.href = `/properties/${property.id}`;
-        }
-    }}
-    className="mt-5 inline-flex w-full items-center
-        justify-center gap-2 rounded-xl border
-        border-blue-200 bg-white px-4 py-3
-        text-sm font-semibold text-[#0875F5]
-        transition-all duration-200
-        hover:border-[#0875F5] hover:bg-[#0875F5]
-        hover:text-white
-        focus-visible:outline-none focus-visible:ring-2
-        focus-visible:ring-blue-500 focus-visible:ring-offset-2
-        disabled:cursor-not-allowed disabled:border-slate-200
-        disabled:bg-slate-50 disabled:text-slate-400"
-    >
-    {isAvailable ? "View Details" : "Currently Rented"}
-    {isAvailable && <ArrowRight size={16} />}
-    </button>
-
+          <button
+            type="button"
+            disabled={!isAvailable}
+            onClick={() => {
+              if (isAvailable) {
+                window.location.href = `/properties/${property.id}`;
+              }
+            }}
+            className="mt-5 inline-flex w-full items-center
+              justify-center gap-2 rounded-xl border
+              border-blue-200 bg-white px-4 py-3
+              text-sm font-semibold text-[#0875F5]
+              transition-all duration-200
+              hover:border-[#0875F5] hover:bg-[#0875F5]
+              hover:text-white
+              focus-visible:outline-none focus-visible:ring-2
+              focus-visible:ring-blue-500 focus-visible:ring-offset-2
+              disabled:cursor-not-allowed disabled:border-slate-200
+              disabled:bg-slate-50 disabled:text-slate-400"
+          >
+            {isAvailable ? "View Details" : "Currently Rented"}
+            {isAvailable && <ArrowRight size={16} />}
+          </button>
         </div>
       </div>
     </article>
   );
 }
 
-
 export default function FeaturedProperties() {
+  const navigate = useNavigate();
+
+  // Check authentication before opening the full properties dashboard
+  const handleBrowseProperties = () => {
+    const token = localStorage.getItem("token");
+
+    const destination = token
+      ? "/dashboard/properties"
+      : "/login";
+
+    navigate(destination, {
+      state: {
+        from: "/dashboard/properties",
+      },
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section
       id="properties"
@@ -316,7 +336,6 @@ export default function FeaturedProperties() {
               <span className="flex flex-col gap-0.5">
                 <span className="text-base font-bold
                   tracking-tight text-[#0B1B3A] sm:text-[15px]">
-
                   Featured Listings
                 </span>
               </span>
@@ -325,18 +344,19 @@ export default function FeaturedProperties() {
             <h2 className="max-w-2xl text-xl font-bold
               leading-tight tracking-tight text-[#0B1B3A]
               sm:text-4xl lg:text-[32px]">
-             Featured properties
+              Featured properties
             </h2>
 
             <p className="mt-4 max-w-2xl text-sm leading-7
               text-slate-600 sm:text-base">
-             Listings from featured agents and developers, refreshed as new ones come in.
+              Listings from featured agents and developers, refreshed as new ones come in.
             </p>
           </div>
 
-          {/* View all properties */}
-          <a
-            href="/properties"
+          {/* Browse all properties */}
+          <button
+            type="button"
+            onClick={handleBrowseProperties}
             className="group inline-flex min-h-12 w-fit shrink-0
               items-center justify-center gap-3 rounded-xl
               border border-blue-200/90 bg-white px-5 py-3
@@ -349,6 +369,7 @@ export default function FeaturedProperties() {
               focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             Browse All Properties
+
             <span className="flex h-7 w-7 items-center
               justify-center rounded-lg bg-blue-50
               transition-colors group-hover:bg-white">
@@ -358,7 +379,7 @@ export default function FeaturedProperties() {
                   group-hover:translate-x-0.5"
               />
             </span>
-          </a>
+          </button>
         </div>
 
         {/* Three cards per row on desktop */}

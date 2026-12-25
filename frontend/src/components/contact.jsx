@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -234,6 +235,22 @@ export default function ContactPage() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
 
+  // Smooth scrolling for internal page navigation
+  const handleSmoothScroll = (event, targetId) => {
+    event.preventDefault();
+
+    const targetSection = document.getElementById(targetId);
+
+    if (targetSection) {
+      targetSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      window.history.replaceState(null, "", `#${targetId}`);
+    }
+  };
+
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -460,6 +477,9 @@ export default function ContactPage() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#contact-form"
+                onClick={(event) =>
+                  handleSmoothScroll(event, "contact-form")
+                }
                 className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-950/30 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-xl"
               >
                 Send us a message
@@ -471,6 +491,9 @@ export default function ContactPage() {
 
               <a
                 href="#contact-options"
+                onClick={(event) =>
+                  handleSmoothScroll(event, "contact-options")
+                }
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3.5 text-sm font-semibold text-blue-100 transition-all duration-300 hover:border-blue-300/50 hover:bg-white/5"
               >
                 Explore contact options
@@ -887,6 +910,9 @@ export default function ContactPage() {
 
           <a
             href="#contact-form"
+            onClick={(event) =>
+              handleSmoothScroll(event, "contact-form")
+            }
             className="group relative z-10 inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[#0B1B3A] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-blue-50 hover:shadow-xl"
           >
             Request a consultation
@@ -921,6 +947,9 @@ export default function ContactPage() {
 
             <a
               href="#contact-form"
+              onClick={(event) =>
+                handleSmoothScroll(event, "contact-form")
+              }
               className="group mt-7 inline-flex items-center gap-2 text-sm font-bold text-blue-700 transition-colors hover:text-cyan-600"
             >
               Still have a question?
@@ -977,7 +1006,7 @@ export default function ContactPage() {
               {/* Heading */}
               <h2 className="mt-7 max-w-2xl text-3xl font-bold leading-[1.15] tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.85rem]">
                 Better management starts with a
-                <span className="block mt-1 bg-linear-to-r from-blue-300 via-cyan-300 to-cyan-200 bg-clip-text text-transparent">
+                <span className="mt-1 block bg-linear-to-r from-blue-300 via-cyan-300 to-cyan-200 bg-clip-text text-transparent">
                   conversation.
                 </span>
               </h2>
@@ -1056,6 +1085,9 @@ export default function ContactPage() {
                   {/* Action */}
                   <a
                     href="#contact-form"
+                    onClick={(event) =>
+                      handleSmoothScroll(event, "contact-form")
+                    }
                     className="group mt-7 flex w-full items-center justify-between gap-3 rounded-xl bg-white px-5 py-4 text-sm font-bold text-[#0B1B3A] shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-50 hover:shadow-xl"
                   >
                     <span>Get in touch</span>

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -120,15 +121,23 @@ export function Navbar() {
               <span className="h-8 w-0.5 bg-slate-200"></span>
             </div>
 
-            <button className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-4xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-[#0B1B3A] hover:bg-slate-50 xl:px-5">
+            <Link
+              to="/login"
+              onClick={handleNavClick}
+              className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-4xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-[#0B1B3A] transition-all hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 xl:px-5"
+            >
               <UserCircle size={20} color="#0B1B3A" />
               Login
-            </button>
+            </Link>
 
-            <button className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-4xl bg-linear-to-r from-blue-600 to-sky-400 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-700 hover:to-sky-500 xl:px-5">
+            <Link
+              to="/register"
+              onClick={handleNavClick}
+              className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-4xl bg-linear-to-r from-blue-600 to-sky-400 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:from-blue-700 hover:to-sky-500 xl:px-5"
+            >
               Get started
               <ArrowRight size={18} />
-            </button>
+            </Link>
           </div>
 
           {/* Mobile Actions */}
@@ -236,15 +245,23 @@ export function Navbar() {
 
             {/* Sidebar Actions */}
             <div className="mt-auto flex flex-col gap-3 border-t border-slate-200 pt-5">
-              <button className="flex cursor-pointer items-center justify-center gap-2 rounded-4xl border border-slate-300 px-5 py-3 font-medium text-[#0B1B3A] hover:bg-slate-50">
+              <Link
+                to="/login"
+                onClick={handleNavClick}
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-4xl border border-slate-300 px-5 py-3 font-medium text-[#0B1B3A] transition-all hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
+              >
                 <UserCircle size={20} />
                 Login
-              </button>
+              </Link>
 
-              <button className="flex cursor-pointer items-center justify-center gap-2 rounded-4xl bg-linear-to-r from-blue-600 to-sky-400 px-5 py-3 font-semibold text-white transition-all hover:from-blue-700 hover:to-sky-500">
+              <Link
+                to="/register"
+                onClick={handleNavClick}
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-4xl bg-linear-to-r from-blue-600 to-sky-400 px-5 py-3 font-semibold text-white transition-all hover:from-blue-700 hover:to-sky-500"
+              >
                 Get started
                 <ArrowRight size={18} />
-              </button>
+              </Link>
             </div>
           </div>
         </nav>

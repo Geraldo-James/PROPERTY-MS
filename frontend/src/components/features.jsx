@@ -1,4 +1,4 @@
-
+import React from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -6,243 +6,496 @@ import {
   House,
   Users,
   CreditCard,
-  FileText,
-  ShieldCheck,
-  BarChart3,
   Wrench,
-  Bell,
-  CalendarDays,
-  CheckCircle2,
+  ShieldCheck,
   BrainCircuit,
+  Cpu,
   Activity,
   Droplets,
   Thermometer,
   Zap,
-  Wifi,
-  Gauge,
-  ClipboardCheck,
-  Sparkles,
-  LockKeyhole,
+  FileText,
+  CalendarDays,
+  Check,
+  CheckCircle2,
   Clock3,
-  Layers3,
-  ChartNoAxesCombined,
+  Bell,
+  Sparkles,
+  Wallet,
+  LockKeyhole,
+  MessageSquare,
+  Layers,
+  BarChart3,
+  ChevronRight,
+  Database,
+  Settings,
 } from "lucide-react";
 
-const overviewFeatures = [
-  {
-    icon: Building2,
-    title: "Property Management",
-    description:
-      "Register properties, organize units and manage your entire property portfolio from one place.",
-    iconBg: "bg-blue-50",
-    iconColor: "text-blue-600",
-  },
-  {
-    icon: Users,
-    title: "Tenant Management",
-    description:
-      "Keep tenant information organized, accessible and securely connected to their tenancy records.",
-    iconBg: "bg-cyan-50",
-    iconColor: "text-cyan-600",
-  },
-  {
-    icon: CreditCard,
-    title: "Payment Tracking",
-    description:
-      "Monitor rental payments, deposits, payment dates and outstanding balances with ease.",
-    iconBg: "bg-indigo-50",
-    iconColor: "text-indigo-600",
-  },
-  {
-    icon: Wrench,
-    title: "Maintenance Management",
-    description:
-      "Organize maintenance requests, track reported problems and improve property maintenance.",
-    iconBg: "bg-sky-50",
-    iconColor: "text-sky-600",
-  },
-];
+/* =====================================================
+   SHARED COMPONENTS
+===================================================== */
 
-const managementFeatures = [
-  {
-    icon: House,
-    title: "Property Records",
-    description:
-      "Maintain detailed records of your properties, including addresses, property types and ownership information.",
-  },
-  {
-    icon: Layers3,
-    title: "Unit Organization",
-    description:
-      "Add and organize individual units while monitoring their availability and occupancy status.",
-  },
-  {
-    icon: Users,
-    title: "Tenant Allocation",
-    description:
-      "Connect tenants to their assigned units and maintain accurate tenancy information.",
-  },
-  {
-    icon: CalendarDays,
-    title: "Tenancy Tracking",
-    description:
-      "Keep track of lease start dates, end dates, deposits and tenancy status.",
-  },
-];
-
-const paymentFeatures = [
-  {
-    icon: CreditCard,
-    title: "Payment Records",
-    description:
-      "Record rental payments and keep payment information connected to the correct tenancy.",
-  },
-  {
-    icon: Clock3,
-    title: "Payment Monitoring",
-    description:
-      "Review payment dates, due dates and payment statuses to stay on top of rental collections.",
-  },
-  {
-    icon: FileText,
-    title: "Financial Records",
-    description:
-      "Keep payment information organized for easier financial reviews and reporting.",
-  },
-];
-
-const smartFeatures = [
-  {
-    icon: Droplets,
-    title: "Water Leakage Detection",
-    description:
-      "Use connected water sensors to identify possible leakage and notify property managers.",
-    iconBg: "bg-cyan-50",
-    iconColor: "text-cyan-600",
-  },
-  {
-    icon: Thermometer,
-    title: "Temperature Monitoring",
-    description:
-      "Collect temperature readings to help monitor the environmental conditions of a property.",
-    iconBg: "bg-orange-50",
-    iconColor: "text-orange-600",
-  },
-  {
-    icon: Zap,
-    title: "Electricity Monitoring",
-    description:
-      "Monitor electricity consumption and identify unusual usage patterns through connected devices.",
-    iconBg: "bg-amber-50",
-    iconColor: "text-amber-600",
-  },
-  {
-    icon: Activity,
-    title: "Property Condition Monitoring",
-    description:
-      "Collect sensor information to help identify possible property condition and maintenance issues.",
-    iconBg: "bg-blue-50",
-    iconColor: "text-blue-600",
-  },
-];
-
-const aiCapabilities = [
-  "Analyze sensor readings and property information.",
-  "Identify unusual patterns and potential property faults.",
-  "Generate property health scores and risk assessments.",
-  "Recommend preventive maintenance actions.",
-];
-
-function SectionHeading({ eyebrow, title, description, centered = false }) {
-  return (
-    <div
-      className={`max-w-2xl ${
-        centered ? "mx-auto text-center" : ""
+const Badge = ({ icon: Icon, children, dark = false }) => (
+  <div
+    className={`inline-flex items-center gap-2.5 rounded-full border px-3.5 py-2 shadow-sm ${
+      dark
+        ? "border-blue-300/20 bg-white/[0.07] shadow-none"
+        : "border-blue-100 bg-white shadow-blue-100/50"
+    }`}
+  >
+    <span
+      className={`flex h-7 w-7 items-center justify-center rounded-full ${
+        dark
+          ? "bg-blue-400/15 text-cyan-300"
+          : "bg-blue-50 text-blue-600"
       }`}
     >
-      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3.5 py-2">
-        <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">
-          {eyebrow}
+      <Icon size={15} strokeWidth={2} />
+    </span>
+
+    <span
+      className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
+        dark ? "text-blue-200" : "text-blue-700"
+      }`}
+    >
+      {children}
+    </span>
+  </div>
+);
+
+const Heading = ({
+  badge,
+  icon,
+  title,
+  accent,
+  description,
+  align = "center",
+  dark = false,
+}) => (
+  <div
+    className={`max-w-3xl ${
+      align === "center" ? "mx-auto text-center" : "text-left"
+    }`}
+  >
+    <Badge icon={icon} dark={dark}>
+      {badge}
+    </Badge>
+
+    <h2
+      className={`mt-6 text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-[42px] ${
+        dark ? "text-white" : "text-[#0B1B3A]"
+      }`}
+    >
+      {title}{" "}
+      {accent && (
+        <span className="bg-linear-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+          {accent}
         </span>
-      </div>
+      )}
+    </h2>
 
-      <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#07172E] sm:text-4xl lg:text-[42px]">
-        {title}
-      </h2>
+    <p
+      className={`mt-5 text-[15px] leading-8 sm:text-base ${
+        dark ? "text-slate-400" : "text-slate-500"
+      }`}
+    >
+      {description}
+    </p>
+  </div>
+);
 
-      <p className="mt-4 text-sm leading-7 text-slate-500 sm:text-base">
-        {description}
-      </p>
-    </div>
-  );
-}
+const IconTile = ({ icon: Icon, dark = false, size = 23 }) => (
+  <div
+    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
+      dark
+        ? "border border-white/10 bg-white/8 text-blue-300"
+        : "border border-blue-100 bg-blue-50 text-blue-600"
+    }`}
+  >
+    <Icon size={size} strokeWidth={1.8} />
+  </div>
+);
 
-function FeatureCard({ icon: Icon, title, description }) {
-  return (
-    <div className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_8px_30px_rgba(15,39,75,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-[0_18px_40px_rgba(15,39,75,0.09)]">
-      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white">
-        <Icon size={23} strokeWidth={1.8} />
-      </div>
+const FeatureLine = ({ icon: Icon, title, description, dark = false }) => (
+  <div className="flex gap-4">
+    <IconTile icon={Icon} dark={dark} />
 
-      <h3 className="text-base font-bold text-[#102B50]">
+    <div>
+      <h3 className={`font-bold ${dark ? "text-white" : "text-[#0B1B3A]"}`}>
         {title}
       </h3>
 
-      <p className="mt-2 text-sm leading-6 text-slate-500">
+      <p
+        className={`mt-1.5 text-sm leading-7 ${
+          dark ? "text-slate-400" : "text-slate-500"
+        }`}
+      >
         {description}
       </p>
     </div>
-  );
-}
+  </div>
+);
 
-export default function Features() {
+const CheckLine = ({ children, dark = false }) => (
+  <div className="flex items-start gap-3">
+    <span
+      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+        dark ? "bg-cyan-400/15 text-cyan-300" : "bg-blue-50 text-blue-600"
+      }`}
+    >
+      <Check size={12} strokeWidth={3} />
+    </span>
+
+    <span
+      className={`text-sm leading-7 ${
+        dark ? "text-slate-300" : "text-slate-600"
+      }`}
+    >
+      {children}
+    </span>
+  </div>
+);
+
+/* =====================================================
+   FEATURE IMAGE COMPONENT
+===================================================== */
+
+const FeatureImage = ({
+  src,
+  alt,
+  className = "",
+}) => (
+  <div
+    className={`relative min-h-75 w-full overflow-hidden rounded-[28px] border border-blue-100 bg-linear-to-br from-blue-50 via-white to-cyan-50 ${className}`}
+  >
+    <img
+      src={src}
+      alt={alt}
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+  </div>
+);
+
+/* =====================================================
+   PROPERTYMS EXPERIENCE CARD
+===================================================== */
+
+const ExperienceCard = ({ item }) => {
+  const Icon = item.icon;
+
   return (
-    <main className="overflow-hidden bg-[#F8FBFF]">
+    <div className="feature-card group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-7 shadow-[0_10px_30px_rgba(15,35,70,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_20px_45px_rgba(15,45,90,0.11)]">
+      <div className="relative flex items-center justify-between">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-100 bg-white/80 text-blue-600 shadow-sm transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+          <Icon size={22} strokeWidth={1.8} />
+        </div>
 
-      {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden bg-[#07172E]">
-        {/* Background effects */}
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-blue-600/20 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-52 left-[20%] h-[420px] w-[420px] rounded-full bg-cyan-500/10 blur-[120px]" />
+        <span className="text-xs font-bold tracking-[0.16em] text-slate-300 transition-colors duration-300 group-hover:text-blue-600">
+          {item.number}
+        </span>
+      </div>
 
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.045]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
-            backgroundSize: "68px 68px",
-          }}
-        />
+      <div className="relative mt-7 h-px w-full bg-linear-to-r from-blue-100 via-slate-200 to-transparent transition-colors duration-300 group-hover:from-blue-300" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-28">
+      <h3 className="relative mt-6 text-lg font-bold text-[#0B1B3A] transition-colors group-hover:text-blue-700">
+        {item.title}
+      </h3>
 
-          {/* Hero text */}
-          <div>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-4 py-2">
-              <Sparkles size={14} className="text-cyan-300" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-100">
-                Powerful Features
-              </span>
+      <p className="relative mt-3 grow text-sm leading-7 text-slate-600">
+        {item.text}
+      </p>
+
+      <div className="relative mt-7 flex items-center gap-2 text-xs font-bold text-blue-600 transition-all duration-300 group-hover:gap-3">
+        Learn more
+        <ChevronRight size={15} />
+      </div>
+    </div>
+  );
+};
+
+/* =====================================================
+   DASHBOARD PREVIEW
+===================================================== */
+
+const DashboardPreview = () => {
+  const dashboardItems = [
+    { icon: Building2, label: "Properties", value: "Property records" },
+    { icon: House, label: "Units", value: "Unit information" },
+    { icon: Users, label: "Tenants", value: "Tenant records" },
+    { icon: CreditCard, label: "Payments", value: "Payment records" },
+  ];
+
+  return (
+    <div className="relative mx-auto w-full max-w-140">
+      <div className="absolute -inset-6 rounded-[40px] bg-blue-500/20 blur-[70px]" />
+
+      <div className="relative overflow-hidden rounded-[26px] border border-white/10 bg-[#0D2140] p-4 shadow-2xl shadow-black/30 sm:p-5">
+        <div className="flex items-center justify-between border-b border-white/10 pb-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500 text-white">
+              <Building2 size={21} />
             </div>
 
-            <h1 className="max-w-2xl text-4xl font-bold leading-[1.13] tracking-tight text-white sm:text-5xl lg:text-[58px]">
-              Everything You Need.
-              <span className="mt-2 block bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-300 bg-clip-text text-transparent">
-                All In One Place.
+            <div>
+              <p className="text-sm font-bold text-white">PropertyMS</p>
+              <p className="text-[11px] text-slate-400">
+                Management workspace
+              </p>
+            </div>
+          </div>
+
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300">
+            <Bell size={16} />
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-center justify-between">
+          <div>
+            <p className="text-lg font-bold text-white">Overview</p>
+            <p className="mt-1 text-xs text-slate-400">
+              Your property management at a glance
+            </p>
+          </div>
+
+          <span className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-[10px] text-slate-300">
+            Dashboard
+          </span>
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          {dashboardItems.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <div
+                key={item.label}
+                className="rounded-2xl border border-white/8 bg-white/4.5 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/25 hover:bg-white/8"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] text-slate-400">
+                    {item.label}
+                  </span>
+                  <Icon size={17} className="text-blue-300" />
+                </div>
+
+                <p className="mt-4 text-xs font-semibold text-white">
+                  {item.value}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 rounded-2xl border border-blue-400/15 bg-linear-to-r from-blue-500/15 to-cyan-500/10 p-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-300">
+              <BrainCircuit size={20} />
+            </div>
+
+            <div>
+              <p className="text-xs font-bold text-white">
+                Intelligent Property Technology
+              </p>
+              <p className="mt-1 text-[10px] text-slate-400">
+                Exploring AI and IoT capabilities
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-4 text-center text-[10px] text-slate-500">
+          Illustrative dashboard design
+        </p>
+      </div>
+
+      <div className="absolute -bottom-7 -left-5 hidden items-center gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-xl shadow-blue-950/10 sm:flex">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+          <Layers size={20} />
+        </div>
+
+        <div>
+          <p className="text-xs font-bold text-[#0B1B3A]">
+            One connected platform
+          </p>
+          <p className="mt-1 text-[10px] text-slate-400">
+            Organized management
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* =====================================================
+   MAIN FEATURES PAGE
+===================================================== */
+
+const Features = () => {
+  const overviewItems = [
+    {
+      number: "01",
+      icon: Building2,
+      title: "Property Management",
+      text: "Organize properties and maintain essential property information.",
+    },
+    {
+      number: "02",
+      icon: Users,
+      title: "Tenant Management",
+      text: "Keep tenant records and tenancy details structured.",
+    },
+    {
+      number: "03",
+      icon: Wallet,
+      title: "Payment Management",
+      text: "Maintain payment records and monitor payment activity.",
+    },
+    {
+      number: "04",
+      icon: BrainCircuit,
+      title: "Smart Technology",
+      text: "Explore intelligent monitoring through AI and connected sensors.",
+    },
+  ];
+
+  const smartItems = [
+    {
+      icon: Droplets,
+      title: "Water Monitoring",
+      text: "Sensor readings can help identify possible water leakage conditions.",
+    },
+    {
+      icon: Thermometer,
+      title: "Temperature Monitoring",
+      text: "Monitor temperature readings and identify unusual conditions.",
+    },
+    {
+      icon: Zap,
+      title: "Electricity Monitoring",
+      text: "Use relevant readings to identify unusual electricity patterns.",
+    },
+    {
+      icon: BrainCircuit,
+      title: "AI Property Analysis",
+      text: "Analyze available data to support property health and risk assessment.",
+    },
+  ];
+
+  return (
+    <main className="overflow-hidden bg-[#F8FBFF]">
+      {/* HERO ANIMATION */}
+      <style>
+        {`
+          @keyframes featuresHeroEnter {
+            from {
+              opacity: 0;
+              transform: translateY(32px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .features-hero-enter {
+            animation: featuresHeroEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+
+          .features-hero-enter-delay {
+            animation: featuresHeroEnter 950ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+          }
+
+          /* Shared decorative background for plain feature cards */
+          .feature-card::before {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            width: 145px;
+            height: 145px;
+            top: -42px;
+            right: -42px;
+            border-radius: 9999px;
+            border: 1px solid rgba(147, 197, 253, 0.28);
+            transition: transform 500ms ease, border-color 500ms ease;
+          }
+
+          .feature-card::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            width: 105px;
+            height: 105px;
+            top: -22px;
+            right: -22px;
+            border-radius: 9999px;
+            border: 1px solid rgba(186, 230, 253, 0.32);
+            transition: transform 500ms ease, border-color 500ms ease;
+          }
+
+          .feature-card:hover::before {
+            transform: scale(1.12);
+            border-color: rgba(96, 165, 250, 0.5);
+          }
+
+          .feature-card:hover::after {
+            transform: scale(1.15);
+            border-color: rgba(34, 211, 238, 0.35);
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .features-hero-enter,
+            .features-hero-enter-delay {
+              animation: none;
+            }
+
+            .feature-card::before,
+            .feature-card::after {
+              transition: none;
+            }
+          }
+        `}
+      </style>
+
+      {/* HERO SECTION */}
+
+      <section className="relative overflow-hidden bg-[#07172E]">
+        <div className="absolute inset-0 opacity-[0.055]">
+          <div
+            className="h-full w-full"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px)",
+              backgroundSize: "70px 70px",
+            }}
+          />
+        </div>
+
+        <div className="absolute -left-40 top-10 h-112.5 w-112.5 rounded-full bg-blue-600/20 blur-[130px]" />
+        <div className="absolute -right-40 bottom-0 h-112.5 w-112.5 rounded-full bg-cyan-500/15 blur-[130px]" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 sm:px-10 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:py-24">
+          <div className="features-hero-enter">
+            <Badge icon={Sparkles} dark>
+              Explore PropertyMS
+            </Badge>
+
+            <h1 className="mt-8 max-w-2xl text-[40px] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[62px]">
+              Property Management,
+              <span className="mt-2 block bg-linear-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                Reimagined.
               </span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
-              Take control of your property operations with a smarter
-              way to manage properties, tenants, rental payments and
-              maintenance — all through one connected platform.
+            <p className="mt-7 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
+              A smarter and more organized way to manage properties, tenants,
+              payments, and maintenance — with a vision for intelligent
+              property monitoring.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="/register"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500"
+                className="inline-flex items-center gap-3 rounded-xl bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5 hover:bg-blue-500"
               >
                 Get Started
                 <ArrowRight size={17} />
@@ -250,776 +503,629 @@ export default function Features() {
 
               <a
                 href="#core-features"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-white/5"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
               >
-                Explore Features
-                <ArrowDownIcon />
+                Discover Features
+                <ArrowUpRight size={17} />
               </a>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-x-7 gap-y-4 border-t border-white/10 pt-7">
-              <div className="flex items-center gap-2 text-sm text-slate-300">
-                <ShieldCheck size={17} className="text-cyan-300" />
-                Secure management
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
+                <CheckCircle2 size={16} className="text-cyan-300" />
+                Centralized management
               </div>
 
-              <div className="flex items-center gap-2 text-sm text-slate-300">
-                <Activity size={17} className="text-cyan-300" />
-                Intelligent monitoring
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
+                <CheckCircle2 size={16} className="text-cyan-300" />
+                Intelligent technology
               </div>
             </div>
           </div>
 
-          {/* Hero visual placeholder */}
-          <div className="relative mx-auto w-full max-w-[540px]">
-            <div className="absolute -inset-5 rounded-[35px] bg-blue-500/10 blur-2xl" />
+          <div className="features-hero-enter-delay">
+            <DashboardPreview />
+          </div>
+        </div>
+      </section>
 
-            <div className="relative overflow-hidden rounded-[26px] border border-white/15 bg-[#102B50] p-3 shadow-[0_30px_80px_rgba(0,0,0,0.3)]">
-              <div className="flex items-center justify-between border-b border-white/10 px-3 pb-4 pt-2">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300">
-                    <Building2 size={19} />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white">
-                      PropertyMS
-                    </p>
-                    <p className="text-[10px] text-slate-400">
-                      Management Overview
-                    </p>
-                  </div>
-                </div>
+      {/* OVERVIEW */}
 
-                <div className="flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3 py-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span className="text-[10px] font-medium text-emerald-300">
-                    System active
-                  </span>
-                </div>
-              </div>
+      <section id="core-features" className="px-6 py-24 sm:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <Heading
+            badge="The PropertyMS Experience"
+            icon={Layers}
+            title="Everything Connected."
+            accent="Everything Organized."
+            description="From property records to tenant information and payment activities, PropertyMS brings essential management operations into one structured experience."
+          />
 
-              {/* Replace this preview with a real dashboard image later */}
-              <div className="relative mt-3 flex min-h-[300px] flex-col justify-between overflow-hidden rounded-2xl border border-dashed border-blue-300/30 bg-gradient-to-br from-[#173A67] via-[#102B50] to-[#0B1B3A] p-5 sm:min-h-[350px]">
-                <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-blue-400/10 blur-3xl" />
+          <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {overviewItems.map((item) => (
+              <ExperienceCard key={item.number} item={item} />
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <div className="relative">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-medium text-blue-100">
-                        Portfolio Overview
-                      </p>
-                      <p className="mt-1 text-[10px] text-slate-400">
-                        Your property activity at a glance
-                      </p>
-                    </div>
-                    <ChartNoAxesCombined size={20} className="text-cyan-300" />
-                  </div>
+      {/* PROPERTY MANAGEMENT */}
 
-                  <div className="mt-7 grid grid-cols-2 gap-3">
-                    {[
-                      { label: "Properties", value: "Manage", icon: Building2 },
-                      { label: "Tenants", value: "Organize", icon: Users },
-                      { label: "Payments", value: "Track", icon: CreditCard },
-                      { label: "Maintenance", value: "Monitor", icon: Wrench },
-                    ].map((item) => {
-                      const Icon = item.icon;
+      <section className="bg-white px-6 py-24 sm:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+          <div>
+            <Heading
+              align="left"
+              badge="Property & Unit Management"
+              icon={Building2}
+              title="Your Properties."
+              accent="One Organized Space."
+              description="Keep your property portfolio structured and accessible. PropertyMS helps landlords organize property details, manage individual units, and maintain visibility over occupancy."
+            />
 
-                      return (
-                        <div
-                          key={item.label}
-                          className="rounded-xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur-sm"
-                        >
-                          <Icon size={19} className="text-blue-300" />
-                          <p className="mt-4 text-sm font-semibold text-white">
-                            {item.value}
-                          </p>
-                          <p className="mt-1 text-[10px] text-slate-400">
-                            {item.label}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+            <div className="mt-9 space-y-6">
+              <FeatureLine
+                icon={Building2}
+                title="Centralized Property Records"
+                description="Keep essential information about your properties organized in one place."
+              />
 
-                <div className="relative mt-5 flex items-center justify-between rounded-xl border border-cyan-300/15 bg-cyan-300/[0.07] px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <Sparkles size={16} className="text-cyan-300" />
-                    <span className="text-xs font-medium text-blue-100">
-                      Intelligent property management
-                    </span>
-                  </div>
-                  <ArrowUpRight size={16} className="text-cyan-300" />
-                </div>
-              </div>
+              <FeatureLine
+                icon={House}
+                title="Individual Unit Management"
+                description="Maintain unit details, rental information, and occupancy status."
+              />
 
-              <p className="px-2 pb-1 pt-3 text-center text-[10px] text-slate-400">
-                Dashboard preview placeholder
-              </p>
+              <FeatureLine
+                icon={Activity}
+                title="Occupancy Visibility"
+                description="Identify vacant and occupied units through organized unit records."
+              />
             </div>
 
-            {/* Floating icon */}
-            <div className="absolute -bottom-5 -left-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-100/20 bg-[#102B50] text-cyan-300 shadow-xl">
-              <ShieldCheck size={25} />
+            <a
+              href="/register"
+              className="mt-9 inline-flex items-center gap-2 text-sm font-bold text-blue-600 transition hover:gap-3"
+            >
+              Explore PropertyMS <ArrowRight size={17} />
+            </a>
+          </div>
+
+          <div className="relative rounded-[30px] border border-blue-100 bg-[#F8FBFF] p-4 sm:p-6">
+            <FeatureImage
+              src="/images/portfolio.png"
+              alt="Property portfolio showing managed residential buildings and property units"
+              className="min-h-87.5"
+            />
+
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="feature-card group relative isolate overflow-hidden rounded-2xl border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-4 shadow-[0_8px_24px_rgba(15,35,70,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_rgba(15,45,90,0.10)]">
+                <Building2 size={20} className="relative text-blue-600 transition-transform duration-300 group-hover:scale-110" />
+                <p className="relative mt-3 text-xs font-bold text-[#0B1B3A]">
+                  Property Records
+                </p>
+                <p className="relative mt-1 text-[11px] text-slate-500">
+                  Organized information
+                </p>
+              </div>
+
+              <div className="feature-card group relative isolate overflow-hidden rounded-2xl border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-4 shadow-[0_8px_24px_rgba(15,35,70,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300 hover:shadow-[0_16px_32px_rgba(15,45,90,0.10)]">
+                <House size={20} className="relative text-cyan-600 transition-transform duration-300 group-hover:scale-110" />
+                <p className="relative mt-3 text-xs font-bold text-[#0B1B3A]">
+                  Unit Overview
+                </p>
+                <p className="relative mt-1 text-[11px] text-slate-500">
+                  Occupancy information
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* QUICK FEATURE OVERVIEW */}
-      <section
-        id="core-features"
-        className="relative z-10 mx-auto -mt-1 max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20"
-      >
-        <SectionHeading
-          eyebrow="Platform capabilities"
-          title="Everything Working Together."
-          description="A connected collection of tools designed to simplify the everyday responsibilities of property owners and managers."
-          centered
-        />
+      {/* TENANT MANAGEMENT */}
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {overviewFeatures.map((feature) => {
-            const Icon = feature.icon;
+      <section className="px-6 py-24 sm:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <Heading
+            badge="Tenant & Tenancy Management"
+            icon={Users}
+            title="Better Tenant Records."
+            accent="Better Organization."
+            description="Build a clearer picture of your tenant relationships. Maintain tenant profiles, organize tenancy details, and keep track of important lease information."
+          />
 
-            return (
-              <div
-                key={feature.title}
-                className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-[0_8px_30px_rgba(15,39,75,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(15,39,75,0.09)]"
-              >
-                <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${feature.iconBg} ${feature.iconColor} transition duration-300 group-hover:scale-105`}>
-                  <Icon size={23} strokeWidth={1.8} />
+          <div className="mt-16 grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="feature-card group relative isolate overflow-hidden rounded-[25px] border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-7 shadow-[0_10px_30px_rgba(15,35,70,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_20px_40px_rgba(15,45,90,0.10)]">
+                <div className="relative">
+                  <IconTile icon={Users} />
+                  <h3 className="mt-6 text-lg font-bold text-[#0B1B3A] transition-colors group-hover:text-blue-700">
+                    Tenant Profiles
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    Maintain important tenant information and keep records easy
+                    to access.
+                  </p>
+                </div>
+              </div>
+
+              <div className="feature-card group relative isolate overflow-hidden rounded-[25px] border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-7 shadow-[0_10px_30px_rgba(15,35,70,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_20px_40px_rgba(15,45,90,0.10)]">
+                <div className="relative">
+                  <IconTile icon={FileText} />
+                  <h3 className="mt-6 text-lg font-bold text-[#0B1B3A] transition-colors group-hover:text-blue-700">
+                    Tenancy Records
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    Organize lease dates, deposits, tenancy status, and related
+                    details.
+                  </p>
+                </div>
+              </div>
+
+              <div className="feature-card group relative isolate overflow-hidden rounded-[25px] border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-7 shadow-[0_10px_30px_rgba(15,35,70,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_20px_40px_rgba(15,45,90,0.10)] sm:col-span-2">
+                <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+                  <IconTile icon={CalendarDays} />
+
+                  <div>
+                    <h3 className="text-lg font-bold text-[#0B1B3A] transition-colors group-hover:text-blue-700">
+                      Lease & Occupancy Tracking
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-7 text-slate-600">
+                      Keep tenancy periods connected to the relevant units
+                      and maintain a clearer view of property occupancy.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <FeatureImage
+              src="/images/portfolio2.png"
+              alt="Tenant management interface showing tenant profiles and tenancy information"
+              className="min-h-105"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* PAYMENT MANAGEMENT */}
+
+      <section className="bg-white px-6 py-24 sm:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-16 lg:grid-cols-2">
+            <FeatureImage
+              src="/images/portfolio3.png"
+              alt="Property payment management interface showing payment records and financial activity"
+              className="min-h-105"
+            />
+
+            <div>
+              <Heading
+                align="left"
+                badge="Payment & Financial Records"
+                icon={CreditCard}
+                title="A Clearer View of"
+                accent="Property Payments."
+                description="Keep financial activities connected to your tenancy records. PropertyMS provides a structured foundation for recording payments and monitoring payment information."
+              />
+
+              <div className="mt-9 space-y-6">
+                <FeatureLine
+                  icon={Wallet}
+                  title="Payment Records"
+                  description="Record payments and associate them with the relevant tenancy."
+                />
+
+                <FeatureLine
+                  icon={CalendarDays}
+                  title="Due Date Information"
+                  description="Keep payment dates and due date information organized."
+                />
+
+                <FeatureLine
+                  icon={BarChart3}
+                  title="Financial Insights"
+                  description="Build a foundation for reviewing property income and payment activity."
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MAINTENANCE */}
+
+      <section className="px-6 py-24 sm:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <Heading
+            badge="Maintenance & Property Care"
+            icon={Wrench}
+            title="Property Care Should Be"
+            accent="Easier to Manage."
+            description="Maintenance is an important part of protecting property value. PropertyMS is designed to support a more organized approach to property issues, tenant complaints, and maintenance activities."
+          />
+
+          <div className="mt-16 grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
+            <div className="relative isolate overflow-hidden rounded-[28px] border border-blue-200/15 bg-linear-to-br from-[#102B50] via-[#0B1B3A] to-[#07172E] p-8 shadow-[0_18px_45px_rgba(11,27,58,0.15)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_rgba(11,27,58,0.22)] sm:p-10">
+              <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-blue-200/10" />
+              <div className="pointer-events-none absolute -right-5 -top-5 h-32 w-32 rounded-full border border-cyan-200/10" />
+              <div className="pointer-events-none absolute bottom-0 right-0 h-40 w-40 bg-linear-to-tl from-blue-500/10 to-transparent" />
+
+              <div className="relative">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-200/15 bg-blue-400/10 text-blue-300">
+                  <Wrench size={27} />
                 </div>
 
-                <h3 className="text-base font-bold text-[#102B50]">
-                  {feature.title}
+                <h3 className="mt-7 text-2xl font-extrabold text-white">
+                  A More Structured Maintenance Process
                 </h3>
 
-                <p className="mt-2 text-sm leading-6 text-slate-500">
-                  {feature.description}
+                <p className="mt-4 text-sm leading-8 text-slate-300">
+                  Keep property-related issues visible and make it easier to
+                  organize the information needed to manage maintenance work.
                 </p>
 
-                <div className="mt-5 flex items-center gap-1 text-xs font-semibold text-blue-600">
-                  Platform feature
-                  <ArrowUpRight size={14} />
+                <div className="mt-8 space-y-4">
+                  <CheckLine dark>Record maintenance issues</CheckLine>
+                  <CheckLine dark>Organize tenant complaints</CheckLine>
+                  <CheckLine dark>Maintain maintenance history</CheckLine>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
 
-      {/* PROPERTY MANAGEMENT SECTION */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
-
-          <div>
-            <SectionHeading
-              eyebrow="Property management"
-              title="Your Properties. Better Organized."
-              description="Bring your property information into one organized space. Manage property records, individual units and tenant allocations without losing track of important details."
-            />
-
-            <div className="mt-9 grid gap-6 sm:grid-cols-2">
-              {managementFeatures.map((feature) => (
-                <FeatureCard
-                  key={feature.title}
-                  {...feature}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Property image placeholder */}
-          <div className="relative">
-            <div className="absolute -right-6 -top-6 h-40 w-40 rounded-full bg-blue-100/70 blur-3xl" />
-
-            <div className="relative overflow-hidden rounded-[28px] border border-slate-100 bg-[#EDF5FF] p-3 shadow-[0_25px_65px_rgba(15,39,75,0.10)]">
-              <div className="relative flex min-h-[410px] items-center justify-center overflow-hidden rounded-[21px] border border-dashed border-blue-300 bg-gradient-to-br from-[#DCEBFF] via-[#EAF4FF] to-[#D7F1FA]">
-                <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full bg-blue-300/30 blur-3xl" />
-                <div className="absolute -bottom-12 -left-12 h-56 w-56 rounded-full bg-cyan-300/30 blur-3xl" />
-
-                <div className="relative max-w-xs px-6 text-center">
-                  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl border border-white bg-white/80 text-blue-600 shadow-lg">
-                    <Building2 size={38} strokeWidth={1.4} />
-                  </div>
-
-                  <h3 className="mt-6 text-lg font-bold text-[#102B50]">
-                    Property Portfolio Preview
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-slate-500">
-                    A dedicated visual area for your property management dashboard or property portfolio image.
-                  </p>
-
-                  <span className="mt-5 inline-flex rounded-full border border-blue-200 bg-white/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-blue-600">
-                    Image placeholder
+                <div className="mt-10 border-t border-white/10 pt-6">
+                  <span className="text-xs font-semibold text-blue-300">
+                    PROPERTY CARE
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="absolute -bottom-6 -left-5 hidden items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:flex">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                <CheckCircle2 size={22} />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-[#102B50]">
-                  Organized records
-                </p>
-                <p className="mt-1 text-[10px] text-slate-400">
-                  Properties and units in one place
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TENANT MANAGEMENT SECTION */}
-      <section className="bg-[#F8FBFF] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-
-            <div>
-              <SectionHeading
-                eyebrow="Tenant experience"
-                title="A Better Way to Manage Tenancies."
-                description="Keep tenant information and tenancy records connected. Give property managers a clearer view of who occupies each unit and the details associated with every tenancy."
-              />
-
-              <div className="mt-8 space-y-4">
-                {[
-                  "Organized tenant information",
-                  "Clear unit and tenant allocation",
-                  "Lease start and end date tracking",
-                  "Centralized tenancy records",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
-                      <CheckCircle2 size={15} />
-                    </div>
-                    <p className="text-sm font-medium text-slate-600">
-                      {item}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Tenant visual panel */}
-            <div className="relative overflow-hidden rounded-[28px] border border-blue-100 bg-white p-6 shadow-[0_20px_60px_rgba(15,39,75,0.07)] sm:p-8">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-5">
-                <div>
-                  <p className="text-sm font-bold text-[#102B50]">
-                    Tenancy Overview
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    An organized view of tenancy information
-                  </p>
-                </div>
-
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <Users size={21} />
-                </div>
-              </div>
-
-              <div className="mt-6 space-y-3">
-                {[
-                  { name: "Tenant information", detail: "Personal and contact records", icon: Users },
-                  { name: "Unit allocation", detail: "Connected property and unit records", icon: House },
-                  { name: "Lease information", detail: "Tenancy dates and status", icon: FileText },
-                ].map((item) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <div
-                      key={item.name}
-                      className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-[#F8FBFF] p-4"
-                    >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">
-                        <Icon size={21} />
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-bold text-[#102B50]">
-                          {item.name}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          {item.detail}
-                        </p>
-                      </div>
-
-                      <CheckCircle2 size={18} className="shrink-0 text-emerald-500" />
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-6 rounded-2xl bg-gradient-to-r from-[#102B50] to-[#17477B] p-5 text-white">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-cyan-300">
-                    <ShieldCheck size={21} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold">
-                      Structured tenant records
-                    </p>
-                    <p className="mt-1 text-xs text-blue-100/70">
-                      Keep important tenancy information organized.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PAYMENT SECTION */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
-
-          {/* Payment visual */}
-          <div className="relative order-2 lg:order-1">
-            <div className="rounded-[28px] border border-slate-100 bg-[#F8FBFF] p-5 shadow-[0_20px_60px_rgba(15,39,75,0.07)] sm:p-7">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-bold text-[#102B50]">
-                    Payment Management
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Organized rental payment records
-                  </p>
-                </div>
-
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
-                  <CreditCard size={22} />
-                </div>
-              </div>
-
-              <div className="mt-7 rounded-2xl bg-gradient-to-br from-[#102B50] to-[#17477B] p-6 text-white">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-blue-100">
-                    Payment records
-                  </span>
-                  <BarChart3 size={20} className="text-cyan-300" />
-                </div>
-
-                <div className="mt-7 flex items-end justify-between">
-                  <div>
-                    <p className="text-2xl font-bold">
-                      Track with clarity
-                    </p>
-                    <p className="mt-2 text-xs text-blue-100/70">
-                      Review rental payments and their statuses.
-                    </p>
-                  </div>
-                  <ArrowUpRight size={25} className="text-cyan-300" />
-                </div>
-              </div>
-
-              <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                {[
-                  { label: "Payments", icon: CreditCard, color: "text-blue-600", bg: "bg-blue-50" },
-                  { label: "Due dates", icon: CalendarDays, color: "text-orange-600", bg: "bg-orange-50" },
-                  { label: "Records", icon: FileText, color: "text-cyan-600", bg: "bg-cyan-50" },
-                ].map((item) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <div
-                      key={item.label}
-                      className="rounded-xl border border-slate-100 bg-white p-4 text-center"
-                    >
-                      <div className={`mx-auto flex h-10 w-10 items-center justify-center rounded-xl ${item.bg} ${item.color}`}>
-                        <Icon size={19} />
-                      </div>
-                      <p className="mt-3 text-xs font-semibold text-[#102B50]">
-                        {item.label}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <div className="order-1 lg:order-2">
-            <SectionHeading
-              eyebrow="Payment management"
-              title="Stay In Control of Rental Payments."
-              description="Keep rental payment information organized and accessible. Monitor payment records, review due dates and maintain a clearer picture of rental collections."
-            />
-
-            <div className="mt-9 space-y-5">
-              {paymentFeatures.map((feature) => (
-                <div key={feature.title} className="flex gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                    <feature.icon size={21} />
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-bold text-[#102B50]">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MAINTENANCE SECTION */}
-      <section className="bg-[#F8FBFF] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-
-            <div>
-              <SectionHeading
-                eyebrow="Maintenance and complaints"
-                title="Keep Property Issues From Getting Lost."
-                description="Create a more organized approach to property maintenance. Bring reported issues and maintenance information into a centralized system where they can be reviewed and followed up."
-              />
-
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <FeatureCard
-                  icon={Bell}
-                  title="Complaint Tracking"
-                  description="Keep tenant-reported issues organized and easier to review."
-                />
-                <FeatureCard
-                  icon={ClipboardCheck}
-                  title="Maintenance Records"
-                  description="Maintain records of property issues and maintenance activities."
-                />
-              </div>
-            </div>
-
-            <div className="relative overflow-hidden rounded-[28px] bg-[#102B50] p-7 text-white shadow-[0_25px_60px_rgba(15,39,75,0.16)] sm:p-9">
-              <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-blue-500/20 blur-3xl" />
-
-              <div className="relative">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">
-                      Maintenance workspace
-                    </p>
-                    <h3 className="mt-2 text-xl font-bold">
-                      Property Care Overview
-                    </h3>
-                  </div>
-
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-cyan-300">
-                    <Wrench size={23} />
-                  </div>
-                </div>
-
-                <div className="mt-9 space-y-4">
-                  {[
-                    { icon: Droplets, title: "Water-related issue", desc: "Reported property problem", color: "text-cyan-300" },
-                    { icon: Zap, title: "Electrical concern", desc: "Maintenance information", color: "text-amber-300" },
-                    { icon: Building2, title: "Property inspection", desc: "Property maintenance record", color: "text-blue-300" },
-                  ].map((item) => {
-                    const Icon = item.icon;
-
-                    return (
-                      <div
-                        key={item.title}
-                        className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4"
-                      >
-                        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 ${item.color}`}>
-                          <Icon size={21} />
-                        </div>
-
-                        <div>
-                          <p className="text-sm font-semibold">
-                            {item.title}
-                          </p>
-                          <p className="mt-1 text-xs text-blue-100/60">
-                            {item.desc}
-                          </p>
-                        </div>
-
-                        <ArrowUpRight size={17} className="ml-auto text-blue-200/60" />
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-7 border-t border-white/10 pt-5">
-                  <p className="text-xs leading-6 text-blue-100/70">
-                    A centralized approach to handling property complaints and maintenance information.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AI AND IOT SECTION */}
-      <section className="relative isolate overflow-hidden bg-[#07172E] py-20 sm:py-24">
-        <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />
-        <div className="absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
-
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2">
-              <Sparkles size={14} className="text-cyan-300" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.17em] text-cyan-200">
-                Intelligent Technology
-              </span>
-            </div>
-
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[44px]">
-              Making Property Management
-              <span className="block bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-                Smarter and More Proactive.
-              </span>
-            </h2>
-
-            <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base">
-              Go beyond traditional property management with connected
-              devices and intelligent analysis designed to help identify
-              potential property problems earlier.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-7 lg:grid-cols-2">
-
-            {/* IoT card */}
-            <div className="overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-sm sm:p-8">
-              <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/15 text-cyan-300">
-                  <Wifi size={27} />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">
-                    Internet of Things
-                  </p>
-                  <h3 className="mt-1 text-xl font-bold text-white">
-                    Real-Time Property Monitoring
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="feature-card group relative isolate overflow-hidden rounded-[25px] border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-7 shadow-[0_10px_30px_rgba(15,35,70,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_20px_40px_rgba(15,45,90,0.10)]">
+                <div className="relative">
+                  <IconTile icon={MessageSquare} />
+                  <h3 className="mt-6 font-bold text-[#0B1B3A] transition-colors group-hover:text-blue-700">
+                    Tenant Complaints
                   </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    Create a structured way to capture and organize
+                    property-related complaints.
+                  </p>
                 </div>
               </div>
 
-              <p className="mt-5 text-sm leading-7 text-slate-300">
-                Connected sensors collect information about selected
-                property conditions and send readings to the system for
-                monitoring and analysis.
-              </p>
-
-              <div className="mt-8 grid grid-cols-2 gap-3">
-                {smartFeatures.map((feature) => {
-                  const Icon = feature.icon;
-
-                  return (
-                    <div
-                      key={feature.title}
-                      className="rounded-xl border border-white/10 bg-white/[0.04] p-4"
-                    >
-                      <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${feature.iconBg} ${feature.iconColor}`}>
-                        <Icon size={20} />
-                      </div>
-
-                      <p className="text-xs font-bold leading-5 text-white">
-                        {feature.title}
-                      </p>
-                      <p className="mt-2 text-[11px] leading-5 text-slate-400">
-                        {feature.description}
-                      </p>
-                    </div>
-                  );
-                })}
+              <div className="feature-card group relative isolate overflow-hidden rounded-[25px] border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-7 shadow-[0_10px_30px_rgba(15,35,70,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_20px_40px_rgba(15,45,90,0.10)]">
+                <div className="relative">
+                  <IconTile icon={FileText} />
+                  <h3 className="mt-6 font-bold text-[#0B1B3A] transition-colors group-hover:text-blue-700">
+                    Maintenance Requests
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    Keep maintenance requests and their relevant information
+                    organized.
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 flex items-center gap-2 rounded-xl border border-cyan-300/15 bg-cyan-300/[0.06] p-4">
-                <Activity size={18} className="shrink-0 text-cyan-300" />
-                <p className="text-xs leading-5 text-blue-100">
-                  Sensor readings provide information about property conditions.
-                </p>
-              </div>
-            </div>
+              <div className="feature-card group relative isolate overflow-hidden rounded-[25px] border border-[#DCE7F5] bg-linear-to-br from-white via-[#F7FAFF] to-[#EAF2FC] p-7 shadow-[0_10px_30px_rgba(15,35,70,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_20px_40px_rgba(15,45,90,0.10)] sm:col-span-2">
+                <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+                  <IconTile icon={Clock3} />
 
-            {/* AI card */}
-            <div className="relative overflow-hidden rounded-[26px] border border-blue-400/20 bg-gradient-to-br from-[#123762] via-[#102B50] to-[#0B1B3A] p-6 sm:p-8">
-              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-blue-400/15 blur-3xl" />
-
-              <div className="relative">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-300/10 text-cyan-300">
-                    <BrainCircuit size={29} />
-                  </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">
-                      Artificial Intelligence
-                    </p>
-                    <h3 className="mt-1 text-xl font-bold text-white">
-                      Predictive Property Health
+                    <h3 className="font-bold text-[#0B1B3A] transition-colors group-hover:text-blue-700">
+                      Maintenance History
                     </h3>
-                  </div>
-                </div>
-
-                <p className="mt-5 text-sm leading-7 text-slate-300">
-                  The AI module analyzes sensor readings, historical
-                  maintenance records and tenant complaints to identify
-                  possible faults and support preventive maintenance.
-                </p>
-
-                {/* AI visual placeholder */}
-                <div className="mt-7 flex min-h-[170px] items-center justify-center overflow-hidden rounded-2xl border border-dashed border-blue-300/30 bg-white/[0.04]">
-                  <div className="px-5 text-center">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-300">
-                      <BrainCircuit size={34} strokeWidth={1.4} />
-                    </div>
-                    <p className="mt-4 text-sm font-semibold text-white">
-                      AI Analysis Visual
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Illustration or predictive analytics image can be added here.
+                    <p className="mt-2 text-sm leading-7 text-slate-600">
+                      Maintain records of previous property issues and
+                      maintenance activities for better future decisions.
                     </p>
                   </div>
-                </div>
-
-                <div className="mt-7 space-y-4">
-                  {aiCapabilities.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-cyan-300" />
-                      <p className="text-sm leading-6 text-blue-50/90">
-                        {item}
-                      </p>
-                    </div>
-                  ))}
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-5 text-center">
-            <p className="text-sm leading-7 text-slate-300">
-              Connected technology helps transform property management
-              from simply recording problems into identifying and
-              responding to potential risks.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* SECURITY SECTION */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
+      {/* AI & IOT */}
 
-          <div>
-            <SectionHeading
-              eyebrow="Security and reliability"
-              title="Your Information Deserves Protection."
-              description="PropertyMS is designed around structured access and responsible information management, helping keep property and tenant information organized and protected."
-            />
+      <section className="relative overflow-hidden bg-[#061426] px-6 py-24 sm:px-10 lg:py-28">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.16),transparent_42%),radial-gradient(ellipse_at_bottom_right,rgba(6,182,212,0.12),transparent_40%)]" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.035]">
+          <div
+            className="h-full w-full"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)",
+              backgroundSize: "58px 58px",
+            }}
+          />
+        </div>
 
-            <div className="mt-8 space-y-5">
-              {[
-                {
-                  icon: LockKeyhole,
-                  title: "Secure Authentication",
-                  desc: "User authentication helps protect access to private areas of the platform.",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Role-Based Access",
-                  desc: "Different user roles support appropriate access to system functions.",
-                },
-                {
-                  icon: Layers3,
-                  title: "Centralized Information",
-                  desc: "Keep important property management records in one organized platform.",
-                },
-              ].map((item) => {
+        <div className="relative mx-auto max-w-7xl">
+          <Heading
+            dark
+            badge="AI & Internet of Things"
+            icon={BrainCircuit}
+            title="Beyond Traditional"
+            accent="Property Management."
+            description="The intelligent vision of PropertyMS combines connected sensors and AI-powered analysis to help assess property conditions, identify possible risks, and support preventive maintenance."
+          />
+
+          <div className="mt-16 grid gap-8 lg:grid-cols-2">
+            {/* SMART TECHNOLOGY CARDS */}
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {smartItems.map((item, index) => {
                 const Icon = item.icon;
 
                 return (
-                  <div key={item.title} className="flex gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                      <Icon size={21} />
+                  <div
+                    key={item.title}
+                    className="group relative isolate flex h-full flex-col overflow-hidden rounded-[22px] border border-cyan-200/15 bg-linear-to-br from-[#173653] via-[#102B47] to-[#0B2039] p-6 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-xl hover:shadow-cyan-950/20"
+                  >
+                    <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-cyan-200/10 transition-transform duration-500 group-hover:scale-110" />
+                    <div className="pointer-events-none absolute -right-3 -top-3 h-20 w-20 rounded-full border border-blue-200/10" />
+
+                    <div className="relative flex items-center justify-between">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-[15px] border border-cyan-300/20 bg-cyan-300/10 text-cyan-300 transition-all duration-300 group-hover:border-cyan-300/40 group-hover:bg-cyan-300/20">
+                        <Icon size={22} strokeWidth={1.8} />
+                      </div>
+
+                      <span className="text-[10px] font-bold tracking-[0.16em] text-slate-500">
+                        0{index + 1}
+                      </span>
                     </div>
 
-                    <div>
-                      <h3 className="text-sm font-bold text-[#102B50]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-sm leading-6 text-slate-500">
-                        {item.desc}
-                      </p>
+                    <div className="relative mt-6 h-px w-full bg-linear-to-r from-cyan-200/20 via-white/10 to-transparent" />
+
+                    <h3 className="relative mt-5 text-xl font-bold text-white">
+                      {item.title}
+                    </h3>
+
+                    <p className="relative mt-3 grow text-base leading-7 text-slate-300">
+                      {item.text}
+                    </p>
+
+                    <div className="relative mt-6 text-sm font-semibold text-cyan-300/80 transition-colors duration-300 group-hover:text-cyan-200">
+                      Smart monitoring
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
 
-          <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#EAF3FF] via-[#F5FAFF] to-[#DDF5FA] p-8">
-            <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-blue-200/50 blur-3xl" />
-            <div className="absolute -bottom-12 -left-12 h-52 w-52 rounded-full bg-cyan-200/50 blur-3xl" />
+            {/* AI INSIGHTS FEATURE CARD */}
 
-            <div className="relative max-w-sm text-center">
-              <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-[28px] border border-white bg-white/80 text-blue-600 shadow-[0_15px_35px_rgba(15,39,75,0.10)]">
-                <ShieldCheck size={48} strokeWidth={1.3} />
+            <div className="group relative isolate flex flex-col justify-between overflow-hidden rounded-[26px] border border-cyan-300/20 bg-linear-to-br from-[#173653] via-[#102640] to-[#0B2039] p-7 shadow-2xl shadow-black/20 sm:p-9">
+              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-cyan-200/8 bg-cyan-400/5 blur-[2px]" />
+              <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full border border-blue-300/8 bg-blue-500/6" />
+
+              <div className="relative">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-300">
+                    <BrainCircuit size={27} strokeWidth={1.7} />
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-300">
+                      AI PROPERTY INSIGHTS
+                    </p>
+                    <p className="mt-1 text-sm text-slate-400">
+                      Smarter property decisions
+                    </p>
+                  </div>
+                </div>
+
+                <h3 className="mt-8 max-w-md text-3xl font-extrabold leading-[1.2] tracking-tight text-white">
+                  Smarter Insights.
+                  <span className="block text-cyan-300">
+                    Better Property Care.
+                  </span>
+                </h3>
+
+                <p className="mt-5 max-w-lg text-base leading-8 text-slate-300">
+                  AI can analyze property data and sensor readings to help
+                  identify risks and support preventive maintenance.
+                </p>
+
+                <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                  <div className="group relative isolate overflow-hidden rounded-xl border border-cyan-200/15 bg-linear-to-br from-[#1A3B58] to-[#102A45] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/35 hover:shadow-lg hover:shadow-cyan-950/20">
+                    <div className="pointer-events-none absolute -right-5 -top-5 h-20 w-20 rounded-full border border-cyan-200/10" />
+                    <Activity size={19} className="relative text-cyan-300" />
+                    <p className="relative mt-3 text-sm font-bold text-white">
+                      Property Monitoring
+                    </p>
+                    <p className="relative mt-1 text-sm leading-6 text-slate-400">
+                      Review sensor readings.
+                    </p>
+                  </div>
+
+                  <div className="group relative isolate overflow-hidden rounded-xl border border-cyan-200/15 bg-linear-to-br from-[#1A3B58] to-[#102A45] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/35 hover:shadow-lg hover:shadow-cyan-950/20">
+                    <div className="pointer-events-none absolute -right-5 -top-5 h-20 w-20 rounded-full border border-cyan-200/10" />
+                    <ShieldCheck size={19} className="relative text-cyan-300" />
+                    <p className="relative mt-3 text-sm font-bold text-white">
+                      Risk Awareness
+                    </p>
+                    <p className="relative mt-1 text-sm leading-6 text-slate-400">
+                      Spot conditions needing attention.
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <h3 className="mt-7 text-2xl font-bold text-[#102B50]">
-                Built Around Trust.
+              {/* FULL-WIDTH CONNECTED TECHNOLOGY CARD */}
+
+              <div className="relative mt-7 w-full overflow-hidden rounded-2xl border border-cyan-300/20 bg-linear-to-br from-[#123653] via-[#0B2943] to-[#102D49] p-5 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/40 sm:p-6">
+                <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-cyan-200/10" />
+
+                <div className="relative flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-base font-bold text-white">
+                      Connected Technology
+                    </p>
+                    <p className="mt-1 text-sm text-slate-400">
+                      From sensors to insights
+                    </p>
+                  </div>
+
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-300">
+                    <Activity size={19} />
+                  </span>
+                </div>
+
+                <div className="relative mt-5 flex items-center gap-3">
+                  {[
+                    { icon: Cpu, label: "Sensors" },
+                    { icon: Database, label: "Data" },
+                    { icon: BrainCircuit, label: "AI Analysis" },
+                  ].map((item, index) => {
+                    const Icon = item.icon;
+
+                    return (
+                      <React.Fragment key={item.label}>
+                        <div className="flex min-w-0 flex-1 flex-col items-center gap-2 rounded-xl border border-cyan-100/10 bg-white/6 px-3 py-4 transition-colors duration-300 hover:border-cyan-300/30 hover:bg-white/10">
+                          <Icon size={20} className="text-cyan-300" />
+                          <span className="text-xs font-semibold text-slate-200 sm:text-sm">
+                            {item.label}
+                          </span>
+                        </div>
+
+                        {index !== 2 && (
+                          <ArrowRight
+                            size={16}
+                            className="shrink-0 text-cyan-300/60"
+                          />
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECURITY */}
+
+      <section className="bg-white px-6 py-24 sm:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+          <div>
+            <Heading
+              align="left"
+              badge="Security & Access"
+              icon={ShieldCheck}
+              title="Designed With"
+              accent="Trust in Mind."
+              description="Property management involves important tenant, property, and financial information. Secure authentication and controlled access are important foundations of a reliable management experience."
+            />
+
+            <div className="mt-9 space-y-6">
+              <FeatureLine
+                icon={LockKeyhole}
+                title="User Authentication"
+                description="Authentication helps ensure that users access their accounts securely."
+              />
+
+              <FeatureLine
+                icon={ShieldCheck}
+                title="Role-Based Access"
+                description="Landlords and tenants can have access to the relevant areas of the platform."
+              />
+
+              <FeatureLine
+                icon={Settings}
+                title="Organized Access Control"
+                description="Keep user access and management responsibilities structured."
+              />
+            </div>
+          </div>
+
+          {/* IMAGE-READY SECURITY CARD */}
+
+          <div className="group relative min-h-105 overflow-hidden rounded-[30px] border border-blue-100 bg-[#0B1B3A] shadow-xl shadow-blue-950/10 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-950/15">
+            <img
+              src="/images/security.png"
+              alt="PropertyMS security and access protection"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+
+            <div className="absolute inset-0 bg-linear-to-t from-[#07172E]/95 via-[#07172E]/35 to-transparent" />
+
+            <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-cyan-300 backdrop-blur-md">
+                <ShieldCheck size={25} strokeWidth={1.7} />
+              </div>
+
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+                PropertyMS Security
+              </span>
+
+              <h3 className="mt-3 max-w-md text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+                Your Property Data. Protected.
               </h3>
 
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                A structured platform designed to support secure,
-                organized and responsible property management.
+              <p className="mt-3 max-w-md text-sm leading-7 text-slate-200">
+                Secure authentication and controlled access help protect
+                important property and tenant information.
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md">
+                  Authentication
+                </span>
+
+                <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md">
+                  Access Control
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA - COMPACT HORIZONTAL DESIGN */}
+
+      <section className="px-6 pb-20 sm:px-10 lg:pb-24">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[26px] border border-blue-900/10 bg-[#0B1B3A] px-7 py-8 shadow-xl shadow-blue-950/8 sm:px-10 sm:py-9 lg:px-14">
+          <div className="pointer-events-none absolute -left-20 -top-24 h-64 w-64 rounded-full bg-blue-500/20 blur-[90px]" />
+          <div className="pointer-events-none absolute -bottom-28 right-10 h-64 w-64 rounded-full bg-cyan-400/15 blur-[90px]" />
+
+          <div className="relative flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <Badge icon={Sparkles} dark>
+                Start With PropertyMS
+              </Badge>
+
+              <h2 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">
+                Make Property Management{" "}
+                <span className="bg-linear-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
+                  More Organized.
+                </span>
+              </h2>
+
+              <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300">
+                Bring your property management activities together and take
+                the next step towards a more connected management experience.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-[#F8FBFF] px-5 py-20 sm:px-8 sm:py-24">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[30px] bg-gradient-to-br from-[#102B50] via-[#0B2343] to-[#07172E] px-6 py-14 text-center shadow-[0_25px_70px_rgba(15,39,75,0.16)] sm:px-12 sm:py-16">
-          <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full bg-blue-500/20 blur-[100px]" />
-          <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]" />
-
-          <div className="relative mx-auto max-w-2xl">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-cyan-300">
-              <Building2 size={27} />
+            <div className="relative shrink-0">
+              <a
+                href="/register"
+                className="inline-flex items-center gap-3 rounded-xl bg-white px-7 py-4 text-sm font-bold text-[#0B1B3A] shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-blue-50 hover:shadow-2xl"
+              >
+                Create Your Account
+                <ArrowRight size={17} />
+              </a>
             </div>
-
-            <h2 className="mt-7 text-3xl font-bold leading-tight text-white sm:text-4xl">
-              Ready for a Smarter Way to Manage Properties?
-            </h2>
-
-            <p className="mt-5 text-sm leading-7 text-blue-100/75 sm:text-base">
-              Bring your property operations together with a platform
-              designed to make management more organized, efficient
-              and intelligent.
-            </p>
-
-            <a
-              href="/register"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500"
-            >
-              Get Started Today
-              <ArrowRight size={17} />
-            </a>
           </div>
         </div>
       </section>
-
     </main>
   );
-}
+};
 
-function ArrowDownIcon() {
-  return <ArrowRight size={16} className="rotate-90" />;
-}
+export default Features;

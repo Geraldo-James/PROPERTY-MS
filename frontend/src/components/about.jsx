@@ -227,8 +227,70 @@ export default function AboutPage() {
           }
         }
 
+        /* Hero icon entrance animation */
+        @keyframes heroIconEntrance {
+          from {
+            opacity: 0;
+            transform: translateY(35px) scale(0.75);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+        /* Continuous floating animation */
+        @keyframes heroIconFloat {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-12px);
+          }
+        }
+
+        .hero-icon-float {
+          opacity: 0;
+          animation:
+            heroIconEntrance 850ms cubic-bezier(0.22, 1, 0.36, 1) both,
+            heroIconFloat 4s ease-in-out 850ms infinite;
+        }
+
+        .hero-icon-delay-1 {
+          animation-delay: 0.15s, 1s;
+        }
+
+        .hero-icon-delay-2 {
+          animation-delay: 0.3s, 1.15s;
+        }
+
+        .hero-icon-delay-3 {
+          animation-delay: 0.45s, 1.3s;
+        }
+
+        .hero-icon-delay-4 {
+          animation-delay: 0.6s, 1.45s;
+        }
+
+        .hero-icon-delay-5 {
+          animation-delay: 0.75s, 1.6s;
+        }
+
+        .hero-icon-delay-6 {
+          animation-delay: 0.9s, 1.75s;
+        }
+
+        .hero-icon-delay-7 {
+          animation-delay: 1.05s, 1.9s;
+        }
+
+        .hero-icon-delay-8 {
+          animation-delay: 1.2s, 2.05s;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .story-image-motion {
+          .story-image-motion,
+          .hero-icon-float {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
@@ -287,48 +349,48 @@ export default function AboutPage() {
           <div className="absolute right-[12%] top-[17%] h-[66%] w-[66%] rounded-tl-[120px] border-l border-t border-white/[0.06]" />
 
           {/* Main building icon */}
-          <div className="absolute right-[23%] top-[42%] flex h-52 w-52 -translate-y-1/2 items-center justify-center rounded-[42px] border border-blue-200/20 bg-linear-to-br from-[#173A66]/90 via-[#102B50]/90 to-[#0A203D]/95 text-blue-200 shadow-[0_30px_90px_rgba(0,0,0,0.3)] backdrop-blur-xl">
+          <div className="hero-icon-float absolute right-[23%] top-[42%] flex h-52 w-52 -translate-y-1/2 items-center justify-center rounded-[42px] border border-blue-200/20 bg-linear-to-br from-[#173A66]/90 via-[#102B50]/90 to-[#0A203D]/95 text-blue-200 shadow-[0_30px_90px_rgba(0,0,0,0.3)] backdrop-blur-xl">
             <div className="absolute inset-3 rounded-[32px] border border-white/[0.06]" />
             <Building2 size={112} strokeWidth={1.05} />
           </div>
 
           {/* Upper-left supporting icon */}
-          <div className="absolute left-[35%] top-[27%] flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+          <div className="hero-icon-float hero-icon-delay-1 absolute left-[35%] top-[27%] flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
             <Layers3 size={29} strokeWidth={1.4} />
           </div>
 
-          {/* Lower-left supporting icon - moved higher */}
-          <div className="absolute left-[35%] bottom-[48%] flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+          {/* Lower-left supporting icon */}
+          <div className="hero-icon-float hero-icon-delay-2 absolute left-[35%] bottom-[48%] flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
             <ShieldCheck size={29} strokeWidth={1.4} />
           </div>
 
           {/* Supporting property icon */}
-          <div className="absolute right-[13%] top-[22%] flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+          <div className="hero-icon-float hero-icon-delay-3 absolute right-[13%] top-[22%] flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
             <House size={29} strokeWidth={1.4} />
           </div>
 
           {/* Supporting people icon */}
-          <div className="absolute bottom-[22%] right-[13%] flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+          <div className="hero-icon-float hero-icon-delay-4 absolute bottom-[22%] right-[13%] flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-[0_15px_35px_rgba(0,0,0,0.2)] backdrop-blur-xl">
             <Users size={29} strokeWidth={1.4} />
           </div>
 
           {/* Analytics icon */}
-          <div className="absolute bottom-[19%] right-[43%] flex h-14 w-14 items-center justify-center rounded-xl border border-blue-200/15 bg-[#102B50]/90 text-blue-200/90 shadow-lg backdrop-blur-xl">
+          <div className="hero-icon-float hero-icon-delay-5 absolute bottom-[19%] right-[43%] flex h-14 w-14 items-center justify-center rounded-xl border border-blue-200/15 bg-[#102B50]/90 text-blue-200/90 shadow-lg backdrop-blur-xl">
             <BarChart3 size={25} strokeWidth={1.4} />
           </div>
 
           {/* Payment icon */}
-          <div className="absolute right-[5%] top-[43%] flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-lg backdrop-blur-xl">
+          <div className="hero-icon-float hero-icon-delay-6 absolute right-[5%] top-[43%] flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-lg backdrop-blur-xl">
             <CreditCard size={25} strokeWidth={1.4} />
           </div>
 
           {/* Security icon */}
-          <div className="absolute bottom-[10%] right-[30%] flex h-14 w-14 items-center justify-center rounded-xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-lg backdrop-blur-xl">
+          <div className="hero-icon-float hero-icon-delay-7 absolute bottom-[10%] right-[30%] flex h-14 w-14 items-center justify-center rounded-xl border border-blue-200/20 bg-[#102B50]/90 text-blue-200 shadow-lg backdrop-blur-xl">
             <ShieldCheck size={25} strokeWidth={1.4} />
           </div>
 
           {/* Additional layers icon */}
-          <div className="absolute right-[35%] top-[14%] flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-lg backdrop-blur-xl">
+          <div className="hero-icon-float hero-icon-delay-8 absolute right-[35%] top-[14%] flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-200/20 bg-[#102B50]/90 text-cyan-200 shadow-lg backdrop-blur-xl">
             <Layers3 size={25} strokeWidth={1.4} />
           </div>
 
@@ -379,7 +441,7 @@ export default function AboutPage() {
 
           {/* Hero image and approach card */}
           <div className="relative z-10 mt-12 grid grid-cols-1 gap-5 animate-[heroFloatUp_1s_ease-out_both] sm:grid-cols-[1.35fr_0.65fr] sm:items-stretch lg:mt-14 lg:grid-cols-[1.4fr_0.6fr] lg:gap-6">
-            {/* Main image - image only, without text overlay */}
+            {/* Main image */}
             <div className="group relative isolate min-h-60 overflow-hidden rounded-[26px] border border-white/15 bg-[#102B50] shadow-[0_25px_65px_rgba(0,0,0,0.25)] sm:min-h-80">
               <img
                 src="/images/About_hero_img1.png"

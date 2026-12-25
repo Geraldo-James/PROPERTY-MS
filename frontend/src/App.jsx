@@ -11,7 +11,11 @@ import Home_Footer from "./components/footer.jsx";
 import AboutPage from "./components/about.jsx";
 import HomeCallToAction from "./components/HomeCallToAction.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
-
+import Features from "./components/features.jsx";
+import PricingPage from "./components/pricing.jsx";
+import ContactPage from "./components/contact.jsx";
+import LoginPage from "./components/login.jsx";
+import RegisterPage from "./components/register.jsx";
 function App() {
   return (
     <>
@@ -42,6 +46,11 @@ function App() {
           />
 
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
         </Routes>
       </main>
 

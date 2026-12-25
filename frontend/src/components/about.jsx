@@ -342,15 +342,15 @@ export default function AboutPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] overflow-hidden lg:block"
         >
-          <div className="absolute right-[12%] top-[12%] h-105 w-105 rounded-full bg-blue-500/[0.09] blur-[90px]" />
+          <div className="absolute right-[12%] top-[12%] h-105 w-105 rounded-full bg-blue-500/9 blur-[90px]" />
 
           <div className="absolute right-[7%] top-[12%] h-[76%] w-[76%] rounded-tl-[150px] border-l border-t border-blue-200/15" />
 
-          <div className="absolute right-[12%] top-[17%] h-[66%] w-[66%] rounded-tl-[120px] border-l border-t border-white/[0.06]" />
+          <div className="absolute right-[12%] top-[17%] h-[66%] w-[66%] rounded-tl-[120px] border-l border-t border-white/6" />
 
           {/* Main building icon */}
           <div className="hero-icon-float absolute right-[23%] top-[42%] flex h-52 w-52 -translate-y-1/2 items-center justify-center rounded-[42px] border border-blue-200/20 bg-linear-to-br from-[#173A66]/90 via-[#102B50]/90 to-[#0A203D]/95 text-blue-200 shadow-[0_30px_90px_rgba(0,0,0,0.3)] backdrop-blur-xl">
-            <div className="absolute inset-3 rounded-[32px] border border-white/[0.06]" />
+            <div className="absolute inset-3 rounded-4xl border border-white/6" />
             <Building2 size={112} strokeWidth={1.05} />
           </div>
 

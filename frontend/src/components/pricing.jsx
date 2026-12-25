@@ -280,7 +280,7 @@ function PricingCard({ plan, yearly }) {
             {plan.subtitle}
           </p>
 
-          <p className="mt-3 min-h-[72px] text-sm leading-6 text-slate-500">
+          <p className="mt-3 min-h-18 text-sm leading-6 text-slate-500">
             {plan.description}
           </p>
         </div>
@@ -440,9 +440,9 @@ function ComparisonTable() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,35,75,0.06)]">
+      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,35,75,0.06)]">
         <div className="overflow-x-auto">
-          <div className="min-w-[760px]">
+          <div className="min-w-190">
             <div className="grid grid-cols-[minmax(240px,1.6fr)_repeat(3,minmax(145px,1fr))] border-b border-slate-200 bg-[#F7F9FC]">
               <div className="flex items-center px-7 py-7">
                 <div>
@@ -498,7 +498,7 @@ function ComparisonTable() {
                         <Icon size={17} />
                       </span>
 
-                      <h4 className="text-xs font-extrabold uppercase tracking-[0.1em] text-[#0B1B3A]">
+                      <h4 className="text-xs font-extrabold uppercase tracking-widest text-[#0B1B3A]">
                         {group.title}
                       </h4>
                     </div>
@@ -612,10 +612,10 @@ export default function Pricing() {
 
         <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-[#07172E] via-[#0A2343]/90 to-[#083D60]/80" />
 
-        <div className="pointer-events-none absolute -right-32 -top-40 h-[600px] w-[600px] rounded-full border border-white/[0.07]" />
-        <div className="pointer-events-none absolute -right-16 -top-24 h-[470px] w-[470px] rounded-full border border-white/[0.07]" />
+        <div className="pointer-events-none absolute -right-32 -top-40 h-150 w-150 rounded-full border border-white/[0.07]" />
+        <div className="pointer-events-none absolute -right-16 -top-24 h-117.5 w-117.5 rounded-full border border-white/[0.07]" />
 
-        <div className="pointer-events-none absolute -bottom-48 left-[25%] h-[500px] w-[500px] rounded-full bg-blue-600/20 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-48 left-[25%] h-125 w-125 rounded-full bg-blue-600/20 blur-[120px]" />
         <div className="pointer-events-none absolute right-[10%] top-[20%] h-64 w-64 rounded-full bg-cyan-500/15 blur-[100px]" />
 
         {/* Reduced vertical padding to move the hero content further upward */}
@@ -656,7 +656,7 @@ export default function Pricing() {
 
               <a
                 href="#trial"
-                className="inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/[0.05] px-6 py-4 text-sm font-bold text-white transition-all duration-300 hover:border-white/40 hover:bg-white/10"
+                className="inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/5 px-6 py-4 text-sm font-bold text-white transition-all duration-300 hover:border-white/40 hover:bg-white/10"
               >
                 Explore free trial
                 <ArrowUpRight size={17} />
@@ -688,14 +688,14 @@ export default function Pricing() {
           </div>
 
           {/* DASHBOARD CARD */}
-          <div className="features-hero-enter-delay relative mx-auto w-full max-w-[510px] lg:ml-auto">
+          <div className="features-hero-enter-delay relative mx-auto w-full max-w-127.5 lg:ml-auto">
             <div className="pointer-events-none absolute inset-8 rounded-full bg-cyan-400/20 blur-[90px]" />
 
             <div className="pointer-events-none absolute -left-10 top-16 h-32 w-32 rounded-full border border-cyan-300/10" />
             <div className="pointer-events-none absolute -bottom-12 right-4 h-36 w-36 rounded-full border border-white/10" />
 
             <div className="relative overflow-hidden rounded-[26px] border border-white/15 bg-[#0B2442]/80 p-5 shadow-[0_35px_100px_rgba(0,0,0,0.38)] backdrop-blur-2xl sm:p-7">
-              <div className="absolute left-0 right-0 top-0 h-[2px] bg-linear-to-r from-transparent via-cyan-300/80 to-transparent" />
+              <div className="absolute left-0 right-0 top-0 h-0.5 bg-linear-to-r from-transparent via-cyan-300/80 to-transparent" />
 
               {/* DASHBOARD HEADER */}
               <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
@@ -772,7 +772,7 @@ export default function Pricing() {
                     return (
                       <div
                         key={item.label}
-                        className="group rounded-xl border border-white/[0.09] bg-white/[0.045] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-white/[0.075]"
+                        className="group rounded-xl border border-white/9 bg-white/4.5 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-white/7.5"
                       >
                         <div className="flex items-center">
                           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-200/10 bg-cyan-300/10 text-cyan-300">
@@ -798,7 +798,7 @@ export default function Pricing() {
               </div>
 
               {/* INSIGHT PANEL */}
-              <div className="mt-4 rounded-xl border border-cyan-300/15 bg-linear-to-r from-cyan-300/[0.10] via-blue-400/[0.07] to-white/[0.025] p-4 sm:p-5">
+              <div className="mt-4 rounded-xl border border-cyan-300/15 bg-linear-to-r from-cyan-300/10 via-blue-400/[0.07] to-white/2.5 p-4 sm:p-5">
                 <div className="flex items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-200/15 bg-cyan-300/10 text-cyan-300">
                     <ChartNoAxesCombined size={20} />
@@ -982,7 +982,7 @@ export default function Pricing() {
                 </a>
               </div>
 
-              <div className="rounded-[24px] border border-white/15 bg-white/[0.08] p-6 backdrop-blur-md sm:p-8">
+              <div className="rounded-3xl border border-white/15 bg-white/8 p-6 backdrop-blur-md sm:p-8">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-cyan-300">
                   <CalendarDays size={28} />
                 </div>

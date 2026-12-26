@@ -46,7 +46,18 @@ const router = Router()
 router.post("/api/register", Registration)
 
 router.post("/api/login", LogIn)
+router.post("/api/logout", (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+    });
 
+    return res.status(200).json({
+        message: "Logged out successfully.",
+    });
+});
 router.get("/api/auth/me", authenticateToken, (req, res) => {
     res.json({
         authenticated: true,

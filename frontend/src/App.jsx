@@ -17,10 +17,9 @@ import ContactPage from "./components/contact.jsx";
 import LoginPage from "./components/login.jsx";
 import RegisterPage from "./components/register.jsx";
 import PropertiesPage from "./components/properties.jsx";
-
+import AdminDashboard from "./components/AdminDashboard.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import RoleBasedRoute from "./components/RoleBasedRoute.jsx";
-
 import LandlordDashboard from "./components/LandlordDashboard.jsx";
 import TenantDashboard from "./components/TenantDashboard.jsx";
 
@@ -28,7 +27,7 @@ function App() {
     return (
         <>
             <nav>
-                <Navbar />
+                {/* <Navbar /> */}
                 <ScrollToTop />
             </nav>
 
@@ -86,8 +85,16 @@ function App() {
                                 element={<TenantDashboard />}
                             />
                         </Route>
+                        
 
-                    </Route>
+                        <Route element={<RoleBasedRoute allowedRoles={["admin"]} />}>
+                            <Route
+                                path="/admin/dashboard"
+                                element={<AdminDashboard />}
+                            />
+                        </Route>
+
+                       </Route>
                 </Routes>
             </main>
 
